@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  ~ Copyright (c) 2022 xjunz. All rights reserved.
+  -->
+
+<!--
+  One row of a [top.xjunz.tasker.ui.widget.PopupListMenu].
+
+  Material 3 alignment: 24dp icon at the leading edge (same slot as the platform popup item so the
+  existing `RtlOverlay.Widget.AppCompat.PopupMenuItem` metrics still apply), 16dp start padding,
+  48dp minimum touch target, and a fully rounded selected/focused surface from
+  `?selectableItemBackground`. Non-icon menus render exactly as before because the icon slot is
+  `GONE` when the menu item has no icon.
+-->
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <LinearLayout
+        android:id="@+id/content"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="?selectableItemBackground"
+        android:gravity="center_vertical"
+        android:minHeight="48dp"
+        android:orientation="horizontal"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp">
+
+        <androidx.appcompat.widget.AppCompatImageView
+            android:id="@+id/icon"
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:layout_marginEnd="12dp"
+            android:contentDescription="@null"
+            android:duplicateParentState="true"
+            android:visibility="gone"
+            android:tint="?colorControlNormal" />
+
+        <TextView
+            android:id="@+id/title"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:duplicateParentState="true"
+            android:ellipsize="marquee"
+            android:fadingEdge="horizontal"
+            android:singleLine="true"
+            android:textAppearance="?attr/textAppearanceLargePopupMenu" />
+
+    </LinearLayout>
+</layout>

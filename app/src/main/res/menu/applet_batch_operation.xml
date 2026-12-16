@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  ~ Copyright (c) 2022 xjunz. All rights reserved.
+  -->
+
+<!--
+  Long-press multi-selection batch panel.
+
+  Order follows the closed-source original: selection first, then copy/paste, then the state
+  toggles, then editing, then the destructive entry. `item_merge` is dropped at runtime for a
+  single-item selection; the three paste entries are dropped when nothing pasteable exists.
+-->
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <group android:id="@+id/group_selection">
+        <item
+            android:id="@+id/item_select_all"
+            android:icon="@drawable/ic_select_all_24px"
+            android:title="@string/select_all" />
+        <item
+            android:id="@+id/item_invert"
+            android:icon="@drawable/ic_swap_horiz_24px"
+            android:title="@string/invert" />
+    </group>
+
+    <group android:id="@+id/group_copy">
+        <item
+            android:id="@+id/item_copy"
+            android:icon="@drawable/ic_content_copy_24px"
+            android:title="@string/copy_rules" />
+    </group>
+
+    <group android:id="@+id/group_state">
+        <item
+            android:id="@+id/item_disable"
+            android:icon="@drawable/ic_do_not_disturb_24px"
+            android:title="@string/disable" />
+        <item
+            android:id="@+id/item_enable"
+            android:icon="@drawable/ic_check_circle_24px"
+            android:title="@string/enable" />
+    </group>
+
+    <group android:id="@+id/group_edit">
+        <item
+            android:id="@+id/item_add_comment"
+            android:icon="@drawable/ic_edit_24dp"
+            android:title="@string/edit_comment" />
+        <item
+            android:id="@+id/item_test"
+            android:icon="@drawable/ic_baseline_play_arrow_24"
+            android:title="@string/test_rules" />
+        <item
+            android:id="@+id/item_merge"
+            android:icon="@drawable/ic_twotone_layers_24"
+            android:title="@string/merge_rules" />
+    </group>
+
+    <item
+        android:id="@+id/item_remove"
+        android:icon="@drawable/ic_delete_forever_24px"
+        android:title="@string/remove" />
+
+</menu>

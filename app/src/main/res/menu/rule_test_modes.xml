@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  ~ Copyright (c) 2026 chenyubo10665. All rights reserved.
+  -->
+
+<!--
+  How the editor's "测试规则" action behaves: really execute the selection (default, matching the
+  closed-source original) or only run the static inspector. Referenced by MainOption.RuleTestMode
+  and AboutFragment.
+-->
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <item
+        android:id="@+id/item_test_mode_execute"
+        android:title="@string/rule_test_mode_execute" />
+    <item
+        android:id="@+id/item_test_mode_static"
+        android:title="@string/rule_test_mode_static" />
+
+</menu>

@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="utf-8"?><!--
+  ~ Copyright (c) 2024 xjunz. All rights reserved.
+  -->
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <FrameLayout
+        android:id="@+id/root"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#99000000">
+
+        <ImageView
+            android:id="@+id/iv_screenshot"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:scaleType="fitCenter"
+            android:visibility="gone"
+            android:contentDescription="@string/capture_template_image" />
+
+        <top.xjunz.tasker.ui.widget.RectSelectionView
+            android:id="@+id/rsv_selection"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:visibility="gone" />
+
+        <LinearLayout
+            android:id="@+id/ll_mask_hint"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:orientation="vertical"
+            android:gravity="center">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/capture_mask_hint"
+                android:textColor="#FFFFFF"
+                android:textSize="16sp"
+                android:gravity="center"
+                android:padding="16dp" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_start"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/start_capture"
+                android:layout_marginTop="16dp" />
+        </LinearLayout>
+
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/ll_actions"
+            style="@style/Widget.Material3.CardView.Elevated"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="24dp"
+            android:layout_marginBottom="24dp"
+            app:cardBackgroundColor="?colorPrimary"
+            app:cardElevation="2dp"
+            app:shapeAppearanceOverlay="@style/ShapeAppearanceOverlay.Material3.Button"
+            android:visibility="gone">
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:paddingHorizontal="8dp"
+                android:paddingVertical="4dp">
+
+                <androidx.appcompat.widget.AppCompatImageButton
+                    android:id="@+id/btn_nudge_left"
+                    style="@style/FloatingControllerImageButton"
+                    android:tint="?colorOnPrimary"
+                    android:src="@drawable/ic_baseline_keyboard_arrow_left_24" />
+
+                <androidx.appcompat.widget.AppCompatImageButton
+                    android:id="@+id/btn_nudge_up"
+                    style="@style/FloatingControllerImageButton"
+                    android:tint="?colorOnPrimary"
+                    android:src="@drawable/ic_baseline_keyboard_arrow_up_24" />
+
+                <androidx.appcompat.widget.AppCompatImageButton
+                    android:id="@+id/btn_nudge_down"
+                    style="@style/FloatingControllerImageButton"
+                    android:tint="?colorOnPrimary"
+                    android:src="@drawable/ic_baseline_keyboard_arrow_down_24" />
+
+                <androidx.appcompat.widget.AppCompatImageButton
+                    android:id="@+id/btn_nudge_right"
+                    style="@style/FloatingControllerImageButton"
+                    android:tint="?colorOnPrimary"
+                    android:src="@drawable/ic_baseline_keyboard_arrow_right_24" />
+
+                <androidx.appcompat.widget.AppCompatImageButton
+                    android:id="@+id/btn_cancel"
+                    style="@style/FloatingControllerImageButton"
+                    android:layout_marginStart="8dp"
+                    android:tint="?colorOnPrimary"
+                    android:contentDescription="@string/cancel_capture"
+                    android:src="@drawable/ic_baseline_close_24" />
+
+                <androidx.appcompat.widget.AppCompatImageButton
+                    android:id="@+id/btn_confirm"
+                    style="@style/FloatingControllerImageButton"
+                    android:layout_marginStart="8dp"
+                    android:tint="?colorOnPrimary"
+                    android:contentDescription="@string/confirm_capture"
+                    android:src="@drawable/ic_done_24px" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+    </FrameLayout>
+</layout>

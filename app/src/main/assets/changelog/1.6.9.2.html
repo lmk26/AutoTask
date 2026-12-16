@@ -1,0 +1,7 @@
+<h3>本版修复</h3>
+<li><b>点「启用」时弹出「发生错误」并显示 NullPointerException</b>：在单次任务页或编辑器里唤起悬浮助手，点「启用」后弹出错误框，内容为 <code>java.lang.NullPointerException at java.util.Objects.requireNonNull</code>，栈顶落在 <code>rikka.shizuku.ShizukuBinderWrapper.&lt;init&gt;</code></li>
+<li>根因：开启无障碍服务走的是 <code>SystemServiceHelper.getSystemService("settings")</code>，该接口在低版本系统上会返回 <b>null</b>（原代码里也留了同样的 TODO 注释）。把 null 交给 <code>ShizukuBinderWrapper</code>，其构造函数直接 <code>requireNonNull</code> 抛异常</li>
+<li>现在该服务不可用时不再硬套 ShizukuBinderWrapper，而是回退到 Shizuku 的 <code>newProcess</code> 执行同一条 shell 命令（这条路径在本机已稳定可用）；两者都不可用时才提示失败，不再是裸 NullPointerException</li>
+<h3>关于本版</h3>
+<li>仅修复上述错误提示，不改变悬浮助手本身的启用逻辑与工作模式</li>
+<li>版本 1.6.9.2（versionCode 86）</li>

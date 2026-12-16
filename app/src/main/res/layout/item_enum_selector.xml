@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!--
+  ~ Copyright (c) 2022 xjunz. All rights reserved.
+  -->
+
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <com.google.android.material.card.MaterialCardView
+        style="@style/Widget.Material3.CardView.Outlined"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_margin="4dp"
+        app:cardBackgroundColor="@color/color_bg_item_enum_selector"
+        app:shapeAppearance="@style/ShapeAppearance.Material3.Corner.Full">
+
+        <!-- Two lines instead of one: the grid is a fixed 3 columns, and a label such as
+             「电量上升」 does not fit on one line once the side padding is applied — it was
+             being clipped to 「电量」, which reads as a different option. Wrapping keeps short
+             labels on a single line and lets long ones stay readable. -->
+        <TextView
+            android:id="@+id/tv_title"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:maxLines="2"
+            android:paddingHorizontal="8dp"
+            android:paddingVertical="8dp"
+            android:textColor="@color/color_text_item_enum_selector"
+            tools:text="@tools:sample/lorem" />
+    </com.google.android.material.card.MaterialCardView>
+
+</layout>

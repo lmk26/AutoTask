@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="utf-8"?><!--
+  ~ Copyright (c) 2022 xjunz. All rights reserved.
+  -->
+
+<resources>
+    <string-array name="a11y_class_names">
+        <item>按钮(Button)</item>
+        <item>图片按钮(ImageButton)</item>
+        <item>文本(TextView)</item>
+        <item>输入框(EditText)</item>
+        <item>图片(ImageView)</item>
+        <item>多选按钮(CheckBox)</item>
+        <item>单选按钮(RadioButton)</item>
+        <item>开关(Switch)</item>
+        <item>普通视图(View)</item>
+        <item>视图容器(ViewGroup)</item>
+        <item>列表(RecyclerView)</item>
+        <item>ListView</item>
+        <item>ScrollView</item>
+        <item>FrameLayout</item>
+        <item>LinearLayout</item>
+        <item>RelativeLayout</item>
+    </string-array>
+    <string-array name="a11y_class_full_names">
+        <item>android.widget.Button</item>
+        <item>android.widget.ImageButton</item>
+        <item>android.widget.TextView</item>
+        <item>android.widget.EditText</item>
+        <item>android.widget.ImageView</item>
+        <item>android.widget.CheckBox</item>
+        <item>android.widget.RadioButton</item>
+        <item>android.widget.Switch</item>
+        <item>android.view.View</item>
+        <item>android.view.ViewGroup</item>
+        <item>androidx.recyclerview.widget.RecyclerView</item>
+        <item>android.widget.ListView</item>
+        <item>android.widget.ScrollView</item>
+        <item>android.widget.FrameLayout</item>
+        <item>android.widget.LinearLayout</item>
+        <item>android.widget.RelativeLayout</item>
+    </string-array>
+    <string-array name="directions">
+        <item>左</item>
+        <item>上</item>
+        <item>右</item>
+        <item>下</item>
+    </string-array>
+    <string-array name="distance_units">
+        <item>@string/px</item>
+        <item>@string/dip</item>
+        <item>@string/screen_width</item>
+        <item>@string/screen_height</item>
+        <item>@string/parent_width</item>
+        <item>@string/parent_height</item>
+    </string-array>
+
+    <string-array name="months">
+        <item>一月</item>
+        <item>二月</item>
+        <item>三月</item>
+        <item>四月</item>
+        <item>五月</item>
+        <item>六月</item>
+        <item>七月</item>
+        <item>八月</item>
+        <item>九月</item>
+        <item>十月</item>
+        <item>十一月</item>
+        <item>十二月</item>
+    </string-array>
+    <string-array name="days_of_week">
+        <item>周日</item>
+        <item>周一</item>
+        <item>周二</item>
+        <item>周三</item>
+        <item>周四</item>
+        <item>周五</item>
+        <item>周六</item>
+    </string-array>
+    <string-array name="static_error_prompts">
+        <item>请在该规则内部添加子规则</item>
+        <item>请移除无效的引用(引用不存在或超前引用): %s</item>
+        <item>请在该规则后添加规则</item>
+        <item>请在该规则前添加规则</item>
+        <item>请在该规则后添加规则</item>
+        <item>请在该规则后添加规则</item>
+    </string-array>
+    <string-array name="swipe_metrics_hints">
+        <item>滑动方向</item>
+        <item>滑动百分比(%)</item>
+        <item>滑动速度(像素/秒)</item>
+    </string-array>
+    <string-array name="scroll_metrics_hints">
+        <item>滑动方向</item>
+        <item>滑动速度(1至99)</item>
+    </string-array>
+    <string-array name="swipe_directions">
+        <item>向左</item>
+        <item>向上</item>
+        <item>向右</item>
+        <item>向下</item>
+    </string-array>
+    <string-array name="long_duration_units">
+        <item>@string/day</item>
+        <item>@string/hour</item>
+        <item>@string/minute</item>
+        <item>@string/second</item>
+    </string-array>
+    <string-array name="rotations">
+        <item>0°</item>
+        <item>90°</item>
+        <item>180°</item>
+        <item>270°</item>
+    </string-array>
+    <string-array name="volume_streams">
+        <item>媒体</item>
+        <item>铃声</item>
+        <item>通知</item>
+    </string-array>
+    <string-array name="app_ops_modes">
+        <item>不修改</item>
+        <item>默认</item>
+        <item>允许</item>
+        <item>拒绝</item>
+        <item>忽略</item>
+        <item>仅前台时</item>
+    </string-array>
+    <!-- 电池电量变化方向。索引即取值（0=任意/1=电量上升/2=电量下降），与原版
+         battery_capacity_change_directions 逐项对应，所以顺序不能改。 -->
+    <string-array name="battery_capacity_change_directions">
+        <item>任意</item>
+        <item>电量上升</item>
+        <item>电量下降</item>
+    </string-array>
+    <!-- 充电方式。取值与 BatteryManager.BATTERY_PLUGGED_* 一致（AC=1/USB=2/无线=4/底座=8，
+         未充电=0）。索引即取值，所以顺序不能改。 -->
+    <string-array name="charging_types">
+        <item>未连接电源</item>
+        <item>交流充电（AC）</item>
+        <item>USB 充电</item>
+        <item>（未使用）</item>
+        <item>无线充电</item>
+        <item>（未使用）</item>
+        <item>（未使用）</item>
+        <item>（未使用）</item>
+        <item>充电底座</item>
+    </string-array>
+    <string-array name="file_write_modes">
+        <item>追加模式（向文件最后追加文本）</item>
+        <item>清除模式（每次写入前清空文件）</item>
+    </string-array>
+    <string-array name="yes_no_names">
+        <item>是</item>
+        <item>否</item>
+    </string-array>
+    <string-array name="yes_no_values">
+        <item>true</item>
+        <item>false</item>
+    </string-array>
+</resources>

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  ~ Copyright (c) 2026 chenyubo10665. All rights reserved.
+  -->
+
+<!--
+  Paste sub-panel: mirrors the position semantics of `item_add_before` / `item_add_after` /
+  `item_add_inside` so that pasting a copied rule uses exactly the same wording the user already
+  knows from "添加规则".
+-->
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <item
+        android:id="@+id/item_paste_before"
+        android:icon="@drawable/ic_baseline_keyboard_arrow_up_24"
+        android:title="@string/paste_before" />
+    <item
+        android:id="@+id/item_paste_after"
+        android:icon="@drawable/ic_baseline_keyboard_arrow_down_24"
+        android:title="@string/paste_after" />
+    <item
+        android:id="@+id/item_paste_inside"
+        android:icon="@drawable/ic_baseline_play_arrow_24"
+        android:title="@string/paste_inside" />
+
+</menu>

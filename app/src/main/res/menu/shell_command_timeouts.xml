@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  ~ Copyright (c) 2026 chenyubo10665. All rights reserved.
+  -->
+
+<!--
+  How long a 「执行Shell指令」 / 「执行.sh脚本文件」 command may run before it is
+  killed. Referenced by MainOption.ShellCommandTimeout and AboutFragment.
+-->
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <item
+        android:id="@+id/item_shell_timeout_10s"
+        android:title="@string/shell_command_timeout_10s" />
+
+    <item
+        android:id="@+id/item_shell_timeout_30s"
+        android:title="@string/shell_command_timeout_30s" />
+
+    <item
+        android:id="@+id/item_shell_timeout_60s"
+        android:title="@string/shell_command_timeout_60s" />
+
+    <item
+        android:id="@+id/item_shell_timeout_5m"
+        android:title="@string/shell_command_timeout_5m" />
+
+    <item
+        android:id="@+id/item_shell_timeout_10m"
+        android:title="@string/shell_command_timeout_10m" />
+
+</menu>

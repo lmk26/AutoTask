@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?><!--
+  ~ Copyright (c) 2022 xjunz. All rights reserved.
+  -->
+
+<paths>
+    <cache-path
+        name="shared_files"
+        path="share/" />
+    <cache-path
+        name="crash_logs"
+        path="crash/" />
+    <cache-path
+        name="updates"
+        path="update/" />
+</paths>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  ~ Copyright (c) 2026 chenyubo10665. All rights reserved.
+  -->
+
+<!--
+  How a copied rule travels: in-app memory (default) or the system clipboard as text.
+  Referenced by MainOption.RuleCopyMode and AboutFragment.
+-->
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <item
+        android:id="@+id/item_copy_mode_in_app"
+        android:title="@string/rule_copy_mode_in_app" />
+    <item
+        android:id="@+id/item_copy_mode_clipboard"
+        android:title="@string/rule_copy_mode_clipboard" />
+
+</menu>

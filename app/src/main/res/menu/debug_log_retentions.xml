@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  ~ Copyright (c) 2026 chenyubo10665. All rights reserved.
+  -->
+
+<!--
+  How much of trace.log to keep: a 3-hour rolling window (default) or 6 hours.
+  Older lines are dropped automatically. Referenced by MainOption.DebugLogRetention
+  and AboutFragment.
+-->
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <item
+        android:id="@+id/item_retention_3h"
+        android:title="@string/debug_log_retention_3h" />
+    <item
+        android:id="@+id/item_retention_6h"
+        android:title="@string/debug_log_retention_6h" />
+
+</menu>
