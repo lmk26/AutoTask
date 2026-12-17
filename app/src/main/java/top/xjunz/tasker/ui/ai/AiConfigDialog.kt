@@ -4,10 +4,12 @@
 
 package top.xjunz.tasker.ui.ai
 
+import android.Manifest
 import android.os.Bundle
 import android.view.View
 import android.widget.AdapterView
 import android.widget.ArrayAdapter
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.view.isVisible
 import androidx.lifecycle.lifecycleScope
 import kotlinx.coroutines.Dispatchers
@@ -23,6 +25,7 @@ import top.xjunz.tasker.ktx.textString
 import top.xjunz.tasker.ktx.toast
 import top.xjunz.tasker.ui.base.BaseDialogFragment
 import top.xjunz.tasker.util.ClickListenerUtil.setNoDoubleClickListener
+import top.xjunz.tasker.util.LocalNetworkPermission
 
 /**
  * AI 配置页：设置 > 更多(第4页) > AI 配置。
@@ -45,6 +48,19 @@ class AiConfigDialog : BaseDialogFragment<DialogAiConfigBinding>() {
 
     /** 最近一次拉取失败的原因，便于贴到测试结果那一行里说清楚。 */
     private var lastQueryError: String? = null
+
+    private var pendingLocalNetworkAction: (() -> Unit)? = null
+
+    private val localNetworkPermissionLauncher =
+        registerForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+            val action = pendingLocalNetworkAction
+            pendingLocalNetworkAction = null
+            if (granted) {
+                action?.invoke()
+            } else {
+                showStatus(R.string.ai_local_network_permission_denied.str)
+            }
+        }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
@@ -93,10 +109,24 @@ class AiConfigDialog : BaseDialogFragment<DialogAiConfigBinding>() {
     /** 用户选定的思考档位，0/1/2；保存时写回偏好。 */
     private var pendingThinking: Int = 1
 
+    private fun currentBaseUrl(): String {
+        return binding.etApiUrl.textString.ifBlank { R.string.ai_api_url_default.str }
+    }
+
     private fun currentClient(): AiClient {
-        val base = binding.etApiUrl.textString.ifBlank { R.string.ai_api_url_default.str }
+        val base = currentBaseUrl()
         val key = binding.etApiKey.textString
         return AiClient(base, key)
+    }
+
+    private fun ensureLocalNetworkPermission(url: String, auto: Boolean, action: () -> Unit) {
+        if (!LocalNetworkPermission.needsRequest(requireContext(), url)) {
+            action()
+            return
+        }
+        if (auto) return
+        pendingLocalNetworkAction = action
+        localNetworkPermissionLauncher.launch(Manifest.permission.ACCESS_LOCAL_NETWORK)
     }
 
     /** 当前模型是否被判定为推理模型；名称未知时按「不是」处理。 */
@@ -190,27 +220,29 @@ class AiConfigDialog : BaseDialogFragment<DialogAiConfigBinding>() {
             if (!auto) toast(R.string.ai_prompt_not_configured)
             return
         }
-        if (auto) {
-            // 自动拉取失败不打扰用户，等他自己点按钮再说
-            binding.btnQueryModels.isEnabled = false
-        } else {
-            binding.btnQueryModels.isEnabled = false
-            binding.btnQueryModels.text = R.string.pls_wait.str
-        }
-        lifecycleScope.launch {
-            val result = withContext(Dispatchers.IO) {
-                runCatching { currentClient().listModels() }
+        ensureLocalNetworkPermission(currentBaseUrl(), auto) {
+            if (auto) {
+                // 自动拉取失败不打扰用户，等他自己点按钮再说
+                binding.btnQueryModels.isEnabled = false
+            } else {
+                binding.btnQueryModels.isEnabled = false
+                binding.btnQueryModels.text = R.string.pls_wait.str
             }
-            binding.btnQueryModels.isEnabled = true
-            binding.btnQueryModels.text = R.string.ai_query_models.str
-            result.onSuccess { list ->
-                lastQueryError = null
-                applyModels(list)
-                showStatus(R.string.ai_query_models_ok.format(list.size))
-            }.onFailure { e ->
-                val msg = describeFailure(e)
-                lastQueryError = msg
-                showStatus(R.string.ai_query_models_failed_detail.format(msg))
+            lifecycleScope.launch {
+                val result = withContext(Dispatchers.IO) {
+                    runCatching { currentClient().listModels() }
+                }
+                binding.btnQueryModels.isEnabled = true
+                binding.btnQueryModels.text = R.string.ai_query_models.str
+                result.onSuccess { list ->
+                    lastQueryError = null
+                    applyModels(list)
+                    showStatus(R.string.ai_query_models_ok.format(list.size))
+                }.onFailure { e ->
+                    val msg = describeFailure(e)
+                    lastQueryError = msg
+                    showStatus(R.string.ai_query_models_failed_detail.format(msg))
+                }
             }
         }
     }
@@ -226,21 +258,23 @@ class AiConfigDialog : BaseDialogFragment<DialogAiConfigBinding>() {
             toast(R.string.ai_prompt_not_configured)
             return
         }
-        binding.tvTestResult.visibility = View.VISIBLE
-        binding.tvTestResult.text = R.string.pls_wait.str
-        binding.btnTest.isEnabled = false
-        lifecycleScope.launch {
-            val result = withContext(Dispatchers.IO) {
-                runCatching { currentClient().listModels() }
-            }
-            binding.btnTest.isEnabled = true
-            result.onSuccess { list ->
-                applyModels(list)
-                // Model list refreshed as a side effect; still say so here, but
-                // the test verdict is what the user just asked for.
-                showStatus(R.string.ai_test_ok_models.format(list.size))
-            }.onFailure { e ->
-                showStatus(R.string.ai_test_failed.format(describeFailure(e)))
+        ensureLocalNetworkPermission(currentBaseUrl(), auto = false) {
+            binding.tvTestResult.visibility = View.VISIBLE
+            binding.tvTestResult.text = R.string.pls_wait.str
+            binding.btnTest.isEnabled = false
+            lifecycleScope.launch {
+                val result = withContext(Dispatchers.IO) {
+                    runCatching { currentClient().listModels() }
+                }
+                binding.btnTest.isEnabled = true
+                result.onSuccess { list ->
+                    applyModels(list)
+                    // Model list refreshed as a side effect; still say so here, but
+                    // the test verdict is what the user just asked for.
+                    showStatus(R.string.ai_test_ok_models.format(list.size))
+                }.onFailure { e ->
+                    showStatus(R.string.ai_test_failed.format(describeFailure(e)))
+                }
             }
         }
     }

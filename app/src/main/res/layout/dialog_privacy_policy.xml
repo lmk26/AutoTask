@@ -13,10 +13,8 @@
         <WebView
             android:id="@+id/web_view"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+            android:layout_height="0dp"
             android:layout_marginBottom="16dp"
-            android:fitsSystemWindows="true"
-            app:layout_constrainedHeight="true"
             app:layout_constraintBottom_toTopOf="@+id/btn_ack"
             app:layout_constraintTop_toTopOf="parent" />
 

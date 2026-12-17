@@ -892,6 +892,7 @@
     <string name="ai_generate_retry">生成失败，请重试</string>
     <string name="ai_config_desc">OpenAI 兼容接口配置</string>
     <string name="ai_network_error">网络异常，请检查网络连接</string>
+    <string name="ai_local_network_permission_denied">需要局域网访问权限才能连接本地 AI 服务</string>
     <string name="ai_endpoint_error">地址路径不对（404）：%s\n多半是接口地址少了或多了 /v1，请核对。</string>
     <string name="ai_request_error">服务端拒绝了请求：%s</string>
     <string name="ai_format_error">生成结果格式异常</string>

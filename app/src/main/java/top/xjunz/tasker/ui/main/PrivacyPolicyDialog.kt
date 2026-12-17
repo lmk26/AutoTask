@@ -4,7 +4,6 @@
 
 package top.xjunz.tasker.ui.main
 
-import android.annotation.SuppressLint
 import android.graphics.Color
 import android.os.Build
 import android.os.Bundle
@@ -25,7 +24,6 @@ class PrivacyPolicyDialog : BaseDialogFragment<DialogPrivacyPolicyBinding>() {
 
     override val isFullScreen: Boolean = false
 
-    @SuppressLint("SetJavaScriptEnabled")
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         binding.root.updateLayoutParams {
@@ -33,7 +31,6 @@ class PrivacyPolicyDialog : BaseDialogFragment<DialogPrivacyPolicyBinding>() {
         }
         isCancelable = Preferences.privacyPolicyAcknowledged
         binding.webView.apply {
-            settings.javaScriptEnabled = true
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
                 settings.isAlgorithmicDarkeningAllowed = true
             } else if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
@@ -41,7 +38,10 @@ class PrivacyPolicyDialog : BaseDialogFragment<DialogPrivacyPolicyBinding>() {
                 settings.forceDark = WebSettings.FORCE_DARK_AUTO
             }
             setBackgroundColor(Color.TRANSPARENT)
-            loadUrl("file:///android_asset/privacy-policy.html")
+            val html = requireContext().assets.open("privacy-policy.html").bufferedReader().use {
+                it.readText()
+            }
+            loadDataWithBaseURL("file:///android_asset/", html, "text/html", "UTF-8", null)
         }
         binding.btnAck.setNoDoubleClickListener {
             Preferences.privacyPolicyAcknowledged = true

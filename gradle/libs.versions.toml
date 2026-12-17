@@ -3,9 +3,9 @@
 # compileSdk must be >= targetSdk.
 compileSdk = "37"
 minSdk = "24"
-targetSdk = "36"
-# Pinned NDK for the :ssl native module (r25b).
-ndk = "25.1.8937393"
+targetSdk = "37"
+# Pinned NDK for the :ssl native module (r29, 16 KB page-size aligned).
+ndk = "29.0.13113456"
 
 # --- Build toolchain ----------------------------------------------------------
 agp = "9.5.3"
@@ -26,7 +26,6 @@ libsu = "6.0.0"
 ktor = "3.6.2"
 coroutines = "1.11.0"
 hiddenapibypass = "6.2"
-appcenter = "5.0.6"
 appiconloader = "1.5.0"
 
 # --- Testing ------------------------------------------------------------------
@@ -58,8 +57,6 @@ kotlinx-coroutines-android = { group = "org.jetbrains.kotlinx", name = "kotlinx-
 kotlin-reflect = { group = "org.jetbrains.kotlin", name = "kotlin-reflect", version.ref = "kotlin" }
 
 hiddenapibypass = { group = "org.lsposed.hiddenapibypass", name = "hiddenapibypass", version.ref = "hiddenapibypass" }
-appcenter-analytics = { group = "com.microsoft.appcenter", name = "appcenter-analytics", version.ref = "appcenter" }
-appcenter-crashes = { group = "com.microsoft.appcenter", name = "appcenter-crashes", version.ref = "appcenter" }
 appiconloader = { group = "me.zhanghai.android.appiconloader", name = "appiconloader", version.ref = "appiconloader" }
 
 refine-annotation = { group = "dev.rikka.tools.refine", name = "annotation", version.ref = "refine" }

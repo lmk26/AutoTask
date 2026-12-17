@@ -109,9 +109,6 @@ dependencies {
     implementation(project(":shared-library"))
     implementation(project(":ssl"))
 
-    implementation(libs.appcenter.analytics)
-    implementation(libs.appcenter.crashes)
-
     // shizuku
     implementation(libs.shizuku.api)
     implementation(libs.shizuku.provider)

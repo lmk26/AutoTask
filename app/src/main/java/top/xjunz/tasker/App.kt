@@ -9,9 +9,6 @@ import android.content.SharedPreferences
 import android.content.res.Resources.Theme
 import android.os.Build
 import androidx.lifecycle.MutableLiveData
-import com.microsoft.appcenter.AppCenter
-import com.microsoft.appcenter.analytics.Analytics
-import com.microsoft.appcenter.crashes.Crashes
 import org.lsposed.hiddenapibypass.HiddenApiBypass
 import rikka.sui.Sui
 import top.xjunz.shared.trace.TraceFileLog
@@ -88,12 +85,6 @@ class App : Application() {
             }.getOrNull()
         }
         Sui.init(BuildConfig.APPLICATION_ID)
-        if (!BuildConfig.DEBUG) {
-            AppCenter.start(
-                this, "5cc80607-5168-4c05-b3d6-acbbfc25f8df",
-                Analytics::class.java, Crashes::class.java
-            )
-        }
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
             // Exempt all non-SDK interfaces so the reflection this app relies on
             // keeps working. Non-SDK restrictions apply to every app regardless

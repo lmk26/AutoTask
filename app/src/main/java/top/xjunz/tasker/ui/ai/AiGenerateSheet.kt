@@ -4,6 +4,7 @@
 
 package top.xjunz.tasker.ui.ai
 
+import android.Manifest
 import android.graphics.Color
 import android.os.Bundle
 import android.text.Spannable
@@ -12,6 +13,7 @@ import android.text.style.ForegroundColorSpan
 import android.text.style.StrikethroughSpan
 import android.view.View
 import androidx.activity.OnBackPressedCallback
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.view.isVisible
 import androidx.core.widget.doAfterTextChanged
 import androidx.fragment.app.viewModels
@@ -43,6 +45,7 @@ import top.xjunz.tasker.ktx.toast
 import top.xjunz.tasker.ktx.makeSimplePromptDialog
 import top.xjunz.tasker.ui.base.BaseBottomSheetDialog
 import top.xjunz.tasker.util.ClickListenerUtil.setNoDoubleClickListener
+import top.xjunz.tasker.util.LocalNetworkPermission
 
 /**
  * AI 生成底部弹窗：读取当前任务规则与运行记录，向已配置的 OpenAI 兼容
@@ -81,6 +84,15 @@ class AiGenerateSheet : BaseBottomSheetDialog<SheetAiGenerateBinding>() {
 
     /** Guards the close path so confirmation and discard never recurse. */
     private var closingOrDiscarding = false
+
+    private val localNetworkPermissionLauncher =
+        registerForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+            if (granted) {
+                generate()
+            } else {
+                showError(R.string.ai_local_network_permission_denied.str)
+            }
+        }
 
     private val stateHolder by viewModels<SheetViewModel>()
     private val state: SheetState get() = stateHolder.state
@@ -237,6 +249,11 @@ class AiGenerateSheet : BaseBottomSheetDialog<SheetAiGenerateBinding>() {
         val client = currentClient()
         if (client == null) {
             showConfigPrompt()
+            return
+        }
+        val url = Preferences.aiApiUrl ?: R.string.ai_api_url_default.str
+        if (LocalNetworkPermission.needsRequest(requireContext(), url)) {
+            localNetworkPermissionLauncher.launch(Manifest.permission.ACCESS_LOCAL_NETWORK)
             return
         }
         val request = binding.etRequest.textString
