@@ -22,6 +22,7 @@ class TopAppMatchesCriterion : Applet() {
             return AppletResult.EMPTY_FAILURE
         }
         val current = currentService.getCurrentComponentInfo().packageName
-        return AppletResult.emptyResult(current == target)
+        val matched = current == target
+        return AppletResult.emptyResult(if (isInverted) !matched else matched)
     }
 }

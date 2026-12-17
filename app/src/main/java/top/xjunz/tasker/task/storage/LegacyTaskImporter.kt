@@ -53,6 +53,7 @@ object LegacyTaskImporter {
     private const val VALUES = "vs"
     private const val REFERENCES = "rfc"
     private const val RELATION = "r"
+    private const val INVERTED = "i"
     private const val REL_ANYWAY = 2
 
     /**
@@ -75,10 +76,12 @@ object LegacyTaskImporter {
      *
      * - `0x10/61711` `topActivityMatches` -> `0x10/63350` `topActMatches`
      * - `0x5B/53881` `opQueryApps` -> `0x5B/36910` `opQueryPkgs`
+     * - `0x60/31128` original in-current-window UI search -> `0x60/58424` `findUiObjectInCurrentWindow`
      */
     private val RENAMED: Map<Int, Int> = mapOf(
         (0x10 shl 16 or 61711) to (0x10 shl 16 or 63350),
         (0x5B shl 16 or 53881) to (0x5B shl 16 or 36910),
+        (0x60 shl 16 or 31128) to (0x60 shl 16 or 58424),
     )
 
     /**
@@ -223,17 +226,28 @@ object LegacyTaskImporter {
             }
         }
 
+        val option = factory.findOptionSafely(targetId)
+
+        // An original rule may be inverted (`i: true`) while the matching option in this build
+        // is not invertible; `Applet.isInverted` throws UnsupportedOperationException on that.
+        // Drop the flag and warn the user instead of failing the whole task.
+        if (out[INVERTED]?.jsonPrimitive?.content == "true" && option?.isInvertible == false) {
+            out.remove(INVERTED)
+            attention.add("有条件在本版本不支持取反，已重置为正向条件，请检查")
+        }
+
         // The two branches disagree on how many arguments some applets take: the original
         // `postNotification` had three (title / content / an extra id) while ours has two.
         // Deserialization indexes `values` by the new argument count, so a leftover `vs[2]`
         // crashes with ArrayIndexOutOfBounds when the task is opened. Trim the surplus (and any
-        // index the new definition does not declare) so the payload matches this build.
+        // index the new definition does not declare or declares as reference-only) so the payload
+        // matches this build.
         out[VALUES]?.let { rawValues ->
-            val option = factory.findOptionSafely(targetId)
             val declared = option?.arguments?.size
             if (declared != null) {
                 val trimmed = rawValues.jsonObject.filterKeys { key ->
-                    key.toIntOrNull()?.let { it < declared } == true
+                    val idx = key.toIntOrNull()
+                    idx != null && idx in 0 until declared && !option.arguments[idx].isReferenceOnly
                 }.mapValues { (key, value) ->
                     // Collection arguments are stored as a JSON array string. Where this build
                     // expects a single value, unwrap the one-element array instead of handing
@@ -317,7 +331,8 @@ object LegacyTaskImporter {
         46384, // 0x00 rootFlow
         62344, // 0x00 whenFlow
         44011, // 0x00 ifFlow
-        17497, // 0x00 doFlow
+        // Note: doFlow (17497) overrides `relation` to REL_AND and MUST NOT be forced to REL_ANYWAY,
+        // otherwise `If.staticCheckMyself()` rejects it as ERR_IF_NOT_FOLLOWED_BY_DO.
         46807, // 0x00 preloadFlow
         0x52 shl 16 or 28083, // 0x52 ifAction
         0x52 shl 16 or 30335, // 0x52 waitUntilAction

@@ -24,6 +24,7 @@ class TopActMatchesCriterion : Applet() {
             return AppletResult.EMPTY_FAILURE
         }
         val current = currentService.getCurrentComponentInfo().getComponentName()
-        return AppletResult.emptyResult(current != null && current == ComponentName.unflattenFromString(target))
+        val matched = current != null && current == ComponentName.unflattenFromString(target)
+        return AppletResult.emptyResult(if (isInverted) !matched else matched)
     }
 }

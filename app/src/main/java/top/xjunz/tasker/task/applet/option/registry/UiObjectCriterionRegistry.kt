@@ -401,6 +401,34 @@ class UiObjectCriterionRegistry(id: Int) : AppletOptionRegistry(id) {
         booleanCriterion { true }
     }
 
+    /**
+     * Matches the 1-based child-index path from the window root to this node (e.g. "1-1-2-4-1").
+     *
+     * Field name must stay `indexesInRoot`: the original app stores this condition as
+     * `0x16/23751`, which is `"indexesInRoot".hashCode() and 0xFFFF` in this registry.
+     */
+    @AppletOrdinal(0x0404)
+    val indexesInRoot = invertibleAppletOption(R.string.node_index_in_tree) {
+        nodeEqualCriterion<String> { node ->
+            val path = ArrayList<Int>()
+            var current: AccessibilityNodeInfo? = node
+            while (current != null) {
+                val parent = current.parent ?: break
+                var idx = -1
+                for (i in 0 until parent.childCount) {
+                    if (parent.getChild(i) == current) {
+                        idx = i + 1
+                        break
+                    }
+                }
+                if (idx == -1) return@nodeEqualCriterion null
+                path.add(idx)
+                current = parent
+            }
+            if (path.isEmpty()) null else path.asReversed().joinToString("-")
+        }
+    }.withAnonymousSingleValueArgument<String>()
+
     override val categoryNames: IntArray =
         intArrayOf(
             R.string.type, R.string.text, R.string.property, R.string.position, R.string.hierarchy

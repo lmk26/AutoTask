@@ -135,7 +135,7 @@ class ApplicationCriterionRegistry(id: Int) : AppletOptionRegistry(id) {
 
     // Top app / activity state
     @AppletOrdinal(0x00_04)
-    val topAppMatches = appletOption(R.string.top_app_matches) {
+    val topAppMatches = invertibleAppletOption(R.string.top_app_matches) {
         TopAppMatchesCriterion()
     }.withValueArgument<String>(
         R.string.specified_app, VariantArgType.TEXT_PACKAGE_NAME
@@ -144,7 +144,7 @@ class ApplicationCriterionRegistry(id: Int) : AppletOptionRegistry(id) {
     }
 
     @AppletOrdinal(0x00_05)
-    val topActMatches = appletOption(R.string.top_act_matches) {
+    val topActMatches = invertibleAppletOption(R.string.top_act_matches) {
         TopActMatchesCriterion()
     }.withValueArgument<String>(R.string.specified_activities, VariantArgType.TEXT_ACTIVITY)
         .withSingleValueDescriber<String> {
