@@ -30,11 +30,11 @@ android {
     buildToolsVersion build_tools_version
 
     defaultConfig {
-        applicationId "top.xjunz.tasker.beta"
+        applicationId "io.github.lmk26.autotask"
         minSdkVersion min_sdk_version
         targetSdkVersion target_sdk_version
-        versionCode 51024
-        versionName "1.6.9.28-beta"
+        versionCode 200
+        versionName "2.0.0"
         if (gradle.startParameter.taskNames.any { it.toLowerCase().contains("debug") }) {
             versionName += "-debug"
         }

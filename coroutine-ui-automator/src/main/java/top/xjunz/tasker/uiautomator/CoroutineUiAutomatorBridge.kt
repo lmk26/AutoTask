@@ -25,7 +25,7 @@ abstract class CoroutineUiAutomatorBridge(val uiAutomation: UiAutomation) {
     companion object {
         const val PACKAGE_SYSTEM_UI = "com.android.systemui"
         const val CLASS_SOFT_INPUT_WINDOW = "android.inputmethodservice.SoftInputWindow"
-        const val APPLICATION_ID = "top.xjunz.tasker"
+        const val APPLICATION_ID = "io.github.lmk26.autotask"
     }
 
     /**

@@ -10,6 +10,7 @@ import android.os.ParcelFileDescriptor.AutoCloseInputStream
 import rikka.shizuku.SystemServiceHelper
 import top.xjunz.shared.ktx.casted
 import top.xjunz.shared.trace.logcat
+import top.xjunz.tasker.BuildConfig
 import top.xjunz.tasker.ktx.execShellCmd
 import top.xjunz.tasker.service.currentService
 import top.xjunz.tasker.service.uiAutomation
@@ -81,7 +82,7 @@ object HwToggleBridge {
      * command silently fails there.
      */
     fun killBackground(whitelist: Set<String> = emptySet()): Boolean {
-        val selfPkg = "top.xjunz.tasker.beta"
+        val selfPkg = BuildConfig.APPLICATION_ID
         // Enumerate third-party packages with `pm` via Runtime.exec. The two
         // approaches that failed:
         //  - UiAutomation.executeShellCommandRwe returned empty from the
