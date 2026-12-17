@@ -1,4 +1,4 @@
-# Build AutoTask's debug APK (universal + one APK per ABI, see app/build.gradle splits).
+# Build AutoTask's debug APK (universal + one APK per ABI, see app/build.gradle.kts splits).
 #
 # Usage:
 #   powershell -ExecutionPolicy Bypass -File .\build-apk.ps1

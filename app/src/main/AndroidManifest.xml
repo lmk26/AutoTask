@@ -147,7 +147,8 @@
 
         <service
             android:name=".service.RootAutomatorDaemonService"
-            android:exported="false" />
+            android:exported="false"
+            tools:ignore="Instantiatable" />
 
         <service
             android:name=".service.A11yAutomatorService"
