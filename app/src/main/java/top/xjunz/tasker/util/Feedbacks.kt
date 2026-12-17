@@ -4,23 +4,24 @@
 
 package top.xjunz.tasker.util
 
-import android.content.Intent
-import android.content.pm.PackageManager
+import android.content.Context
 import android.net.Uri
 import android.os.Build
 import rikka.shizuku.Shizuku
 import top.xjunz.tasker.BuildConfig
-import top.xjunz.tasker.R
+import top.xjunz.tasker.api.UPDATE_REPO_NAME
+import top.xjunz.tasker.api.UPDATE_REPO_OWNER
 import top.xjunz.tasker.app
-import top.xjunz.tasker.service.remoteAutomatorService
-import top.xjunz.tasker.ktx.format
-import top.xjunz.tasker.ktx.launchIntentSafely
 import top.xjunz.tasker.ktx.viewUrlSafely
+import top.xjunz.tasker.service.remoteAutomatorService
 
 /**
  * @author xjunz 2023/03/06
  */
 object Feedbacks {
+
+    // 本项目 GitHub Issues 地址
+    const val ISSUES_URL = "https://github.com/$UPDATE_REPO_OWNER/$UPDATE_REPO_NAME/issues"
 
     fun dumpEnvInfo() = buildString {
         appendLine("Basic:")
@@ -39,8 +40,9 @@ object Feedbacks {
         }
     }
 
-        fun addGroup() {
-        app.viewUrlSafely("mqqapi://card/show_pslcard?src_type=internal&version=1&uin=258644994&card_type=group&source=qrcode")
+    // 跳转到本项目 GitHub Issues 页面
+    fun openIssues(context: Context = app) {
+        context.viewUrlSafely(ISSUES_URL)
     }
 
     /**
@@ -73,33 +75,5 @@ object Feedbacks {
                 app, "${app.packageName}.provider.file", export
             )
         }.getOrNull()
-    }
-
-    fun feedbackByEmail(file: Uri?) {
-        val subject = R.string.mail_subject.format(formatCurrentTime())
-        val body = R.string.mail_body.format(dumpEnvInfo())
-        if (file != null) {
-            // Attachments need ACTION_SEND (SENDTO drops EXTRA_STREAM).
-            val intent = Intent(Intent.ACTION_SEND).apply {
-                type = "text/plain"
-                putExtra(Intent.EXTRA_SUBJECT, subject)
-                putExtra(Intent.EXTRA_TEXT, body)
-                putExtra(Intent.EXTRA_STREAM, file)
-                addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
-            }
-            app.launchIntentSafely(intent)
-            return
-        }
-        val intent = Intent(Intent.ACTION_SENDTO, Uri.parse("mailto:")).putExtra(
-            Intent.EXTRA_SUBJECT, subject
-        ).putExtra(Intent.EXTRA_TEXT, body)
-        app.launchIntentSafely(intent)
-    }
-
-    fun feedbackErrorByEmail(error: String) {
-        val intent = Intent(Intent.ACTION_SENDTO, Uri.parse("mailto:")).putExtra(
-            Intent.EXTRA_SUBJECT, R.string.mail_subject.format(formatCurrentTime())
-        ).putExtra(Intent.EXTRA_TEXT, R.string.mail_body.format(dumpEnvInfo() + "\n" + error))
-        app.launchIntentSafely(intent)
     }
 }

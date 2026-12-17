@@ -39,16 +39,10 @@
     <string name="app_label">应用名称</string>
     <string name="sort_by">排序方式</string>
     <string name="feedback">反馈</string>
-    <string name="feedback_and_communicate">反馈 &amp; 交流</string>
     <string name="check_for_updates">检查更新</string>
-    <string name="mail_subject">「自动任务」反馈 %s</string>
-    <string name="mail_body">%s\n问题描述:\n</string>
     <string name="cr">本应用在开源版本的基础上，由AI进行开发维护。</string>
     <string name="no_log">无日志</string>
-    <string name="feedback_group">加群</string>
-    <string name="feedback_email">邮件</string>
     <string name="feedback_github_issues">GitHub Issues</string>
-    <string name="feedback_email_empty">邮箱为空，请加群反馈</string>
     <string name="night_mode">夜间模式</string>
     <string name="text">文本</string>
     <string name="app_not_found">找不到打开方式</string>

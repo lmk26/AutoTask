@@ -10,17 +10,10 @@ import kotlinx.serialization.Serializable
 import kotlinx.serialization.decodeFromString
 import kotlinx.serialization.json.Json
 
-/**
- * Owner of the community-maintained repository that publishes the APKs.
- *
- * The upstream author (xjunz) stopped maintaining the app and his update
- * server is gone, so GitHub Releases is the update channel now.
- */
-const val UPDATE_REPO_OWNER = "chenyubo10665"
+// 本项目 GitHub 仓库所有者
+const val UPDATE_REPO_OWNER = "lmk26"
 
-/**
- * Repository name of the community-maintained releases.
- */
+// 本项目 GitHub 仓库名称
 const val UPDATE_REPO_NAME = "AutoTask"
 
 /**
@@ -56,6 +49,15 @@ private val gitHubJson = Json {
  */
 fun parseGitHubRelease(json: String): GitHubRelease? {
     return runCatching { gitHubJson.decodeFromString<GitHubRelease>(json) }.getOrNull()
+}
+
+// 解析 GitHub releases 列表接口返回，兼容数组与单对象格式
+fun parseGitHubReleaseList(json: String): List<GitHubRelease>? {
+    val trimmed = json.trim()
+    if (trimmed.startsWith("[")) {
+        return runCatching { gitHubJson.decodeFromString<List<GitHubRelease>>(trimmed) }.getOrNull()
+    }
+    return parseGitHubRelease(trimmed)?.let(::listOf)
 }
 
 /**

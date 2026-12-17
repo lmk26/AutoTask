@@ -14,9 +14,8 @@
             android:text="@string/app_name"
             android:textAppearance="@style/TextAppearance.Material3.ActionBar.Title"
             android:textColor="?colorPrimary"
-            app:layout_constraintBottom_toBottomOf="@+id/btn_add_group"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="@+id/btn_add_group" />
+            app:layout_constraintTop_toTopOf="parent" />
 
         <TextView
             android:id="@+id/tv_crash_emoji"
@@ -27,7 +26,7 @@
             android:textAppearance="@style/TextAppearance.Material3.DisplayLarge"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/btn_add_group" />
+            app:layout_constraintTop_toBottomOf="@+id/tv_app_name" />
 
         <TextView
             android:id="@+id/tv_crash_title"
@@ -78,18 +77,6 @@
                     android:text="@string/feedback" />
             </androidx.appcompat.widget.LinearLayoutCompat>
         </com.google.android.material.card.MaterialCardView>
-
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btn_add_group"
-            android:insetTop="6dp"
-            android:insetBottom="6dp"
-            style="@style/Widget.Material3.Button.Icon"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="@string/feedback_group"
-            app:icon="@drawable/baseline_group_add_24"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintTop_toTopOf="parent" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btn_dismiss"

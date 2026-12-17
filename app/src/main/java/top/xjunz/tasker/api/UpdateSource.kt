@@ -7,27 +7,9 @@ package top.xjunz.tasker.api
 import kotlinx.coroutines.TimeoutCancellationException
 import kotlinx.coroutines.withTimeout
 
-/**
- * Owner of the Gitee mirror that hosts the same releases as the GitHub repo.
- *
- * Gitee is reachable from mainland China without a proxy, while `api.github.com`
- * is frequently slow or outright unreachable there, so Gitee is the preferred
- * update channel and GitHub is only the fallback. Both expose the *same* JSON
- * shape at their "latest release" endpoint, which is why [GitHubRelease] is
- * reused verbatim for either source.
- */
-const val GITEE_REPO_OWNER = "grh4hytc-qdb6ws"
-
-/** Repository name of the releases on the Gitee mirror. */
-const val GITEE_REPO_NAME = "AutoTask"
-
-/** Gitee "get the latest release" endpoint. Anonymous access works (no token). */
-const val GITEE_RELEASES_LATEST =
-    "https://gitee.com/api/v5/repos/$GITEE_REPO_OWNER/$GITEE_REPO_NAME/releases/latest"
-
-/** GitHub "get the latest release" endpoint, used only as the fallback. */
+// GitHub 最新版本列表接口（兼容正式版与测试版，且无发布时返回空数组而非 404）
 const val GITHUB_RELEASES_LATEST =
-    "https://api.github.com/repos/$UPDATE_REPO_OWNER/$UPDATE_REPO_NAME/releases/latest"
+    "https://api.github.com/repos/$UPDATE_REPO_OWNER/$UPDATE_REPO_NAME/releases?per_page=1"
 
 /**
  * How long a resolved release is reused without touching the network.
@@ -64,24 +46,18 @@ enum class UpdateSource(
     val timeoutMills: Long
 ) {
 
-    /** Preferred: reachable from mainland China without a proxy. */
-    GITEE("Gitee", GITEE_RELEASES_LATEST, 10_000L),
-
-    /** Fallback: Gitee API payload is a mirror of this one. */
+    // 使用本项目 GitHub Releases 检查更新
     GITHUB("GitHub", GITHUB_RELEASES_LATEST, 15_000L);
 
-    /** Human-browsable release page, used when the payload carries no `html_url`. */
+    // 发布页链接（接口未返回 html_url 时兜底）
     fun tagPageUrl(tag: String): String = when (this) {
-        GITEE -> "https://gitee.com/$GITEE_REPO_OWNER/$GITEE_REPO_NAME/releases/tag/$tag"
         GITHUB -> "https://github.com/$UPDATE_REPO_OWNER/$UPDATE_REPO_NAME/releases/tag/$tag"
     }
 
     companion object {
 
-        /**
-         * Resolution order: Gitee first, GitHub only when Gitee has nothing.
-         */
-        val PRIORITY: List<UpdateSource> = listOf(GITEE, GITHUB)
+        // 更新源顺序
+        val PRIORITY: List<UpdateSource> = listOf(GITHUB)
     }
 }
 
@@ -99,6 +75,9 @@ sealed interface ReleaseFetchResult {
         val source: UpdateSource,
         val fromCache: Boolean = false
     ) : ReleaseFetchResult
+
+    // 仓库暂无已发布的 Release
+    object Empty : ReleaseFetchResult
 
     /** No source produced a release; [reason] names each source's failure. */
     data class Failure(val reason: String) : ReleaseFetchResult
@@ -130,6 +109,7 @@ suspend fun resolveReleaseInOrder(
         }
         when (val result = fetch(source, minOf(source.timeoutMills, remaining))) {
             is ReleaseFetchResult.Success -> return result
+            is ReleaseFetchResult.Empty -> return result
             is ReleaseFetchResult.Failure -> failures.add("${source.label}: ${result.reason}")
         }
     }

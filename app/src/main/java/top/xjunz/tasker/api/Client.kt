@@ -159,8 +159,12 @@ class Client {
                 return ReleaseFetchResult.Failure("HTTP ${response.status.value}")
             }
             val body = response.bodyAsText()
-            val release = parseGitHubRelease(body)
+            val releases = parseGitHubReleaseList(body)
                 ?: return ReleaseFetchResult.Failure("unexpected release payload")
+            if (releases.isEmpty()) {
+                return ReleaseFetchResult.Empty
+            }
+            val release = releases.first()
             if (release.tagName.isBlank()) {
                 return ReleaseFetchResult.Failure("payload carries no tag_name")
             }

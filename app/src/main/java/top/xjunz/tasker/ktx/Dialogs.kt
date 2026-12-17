@@ -56,7 +56,7 @@ fun Context.showErrorDialog(stackTrace: String): AlertDialog {
         .setNegativeButton(android.R.string.cancel, null).create()
     dialog.show()
     dialog.getButton(DialogInterface.BUTTON_POSITIVE).setNoDoubleClickListener {
-        Feedbacks.feedbackErrorByEmail(stackTrace)
+        Feedbacks.openIssues(this)
     }
     return dialog
 }

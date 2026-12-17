@@ -209,7 +209,7 @@ sealed class MainOption(
         longDesc = R.string.backup_policy_desc
     )
 
-    object Feedback : MainOption(R.string.feedback_and_communicate, R.drawable.baseline_chat_24)
+    object Feedback : MainOption(R.string.feedback, R.drawable.baseline_chat_24)
 
     object VersionInfo : MainOption(R.string.version_info, R.drawable.baseline_info_24, desc = {
         if (app.updateInfo.value?.hasUpdates() == true) {

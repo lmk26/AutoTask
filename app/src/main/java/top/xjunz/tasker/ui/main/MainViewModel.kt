@@ -26,6 +26,7 @@ import top.xjunz.tasker.R
 import top.xjunz.tasker.api.ApkDownloader
 import top.xjunz.tasker.api.Client
 import top.xjunz.tasker.api.DownloadProgress
+import top.xjunz.tasker.api.GitHubRelease
 import top.xjunz.tasker.api.ReleaseFetchResult
 import top.xjunz.tasker.api.toUpdateInfo
 import top.xjunz.tasker.app
@@ -34,6 +35,7 @@ import top.xjunz.tasker.ktx.isTrue
 import top.xjunz.tasker.ktx.observeTransient
 import top.xjunz.tasker.ktx.peekActivity
 import top.xjunz.tasker.ktx.setValueIfObserved
+import top.xjunz.tasker.ktx.toast
 import top.xjunz.tasker.service.A11yAutomatorService
 import top.xjunz.tasker.service.OperatingMode
 import top.xjunz.tasker.service.a11yAutomatorService
@@ -201,10 +203,21 @@ class MainViewModel : ViewModel(), ServiceController.ServiceStateListener {
                 .getOrElse { ReleaseFetchResult.Failure(it.message ?: it.toString()) }) {
                 is ReleaseFetchResult.Success -> {
                     val release = result.release
-                    app.updateInfo.value = release.toUpdateInfo(
+                    val info = release.toUpdateInfo(
                         repositoryPageUrl = result.source.tagPageUrl(release.tagName)
                     )
+                    app.updateInfo.value = info
+                    if (forceRefresh && !info.hasUpdates()) {
+                        toast(R.string.no_updates)
+                    }
                     logcat("checkForUpdates: remote=${release.tagName} local=${BuildConfig.VERSION_NAME} source=${result.source.label} cached=${result.fromCache}")
+                }
+                is ReleaseFetchResult.Empty -> {
+                    app.updateInfo.value = GitHubRelease(tagName = BuildConfig.VERSION_NAME).toUpdateInfo()
+                    if (forceRefresh) {
+                        toast(R.string.no_updates)
+                    }
+                    logcat("checkForUpdates: no release published yet")
                 }
                 is ReleaseFetchResult.Failure -> {
                     // Both sources failed: surface the reason. Never set

@@ -210,27 +210,7 @@ class AboutFragment : BaseFragment<FragmentAboutBinding>(), ScrollTarget,
         }
         when (option) {
             MainOption.Feedback -> {
-                val menu = PopupMenu(requireContext(), view, Gravity.END)
-                menu.inflate(R.menu.feedbacks)
-                menu.setOnMenuItemClickListener {
-                    when (it.itemId) {
-                        R.id.item_feedback_github_issues ->
-                            requireContext().viewUrlSafely(
-                                "https://github.com/chenyubo10665/AutoTask/issues"
-                            )
-
-                        R.id.item_feedback_email ->
-                            android.widget.Toast.makeText(
-                                requireContext(),
-                                R.string.feedback_email_empty,
-                                android.widget.Toast.LENGTH_SHORT
-                            ).show()
-
-                        R.id.item_feedback_group -> top.xjunz.tasker.util.Feedbacks.addGroup()
-                    }
-                    return@setOnMenuItemClickListener true
-                }
-                menu.show()
+                Feedbacks.openIssues(requireContext())
             }
 
             MainOption.About -> {

@@ -52,9 +52,6 @@ class CrashReportActivity : AppCompatActivity() {
             file = File(path)
             binding.btnFeedback.isEnabled = true
             binding.tvAttachName.text = file.name
-            binding.btnAddGroup.setNoDoubleClickListener {
-                Feedbacks.addGroup()
-            }
             lifecycleScope.launch(Dispatchers.IO) {
                 runCatching {
                     val list = file.parentFile?.listFiles()!!
@@ -68,12 +65,12 @@ class CrashReportActivity : AppCompatActivity() {
             }
             binding.btnFeedback.setOnClickListener { btn ->
                 val popup = PopupMenu(this, btn, Gravity.CENTER)
-                popup.menu.add(R.string.feedback_email)
+                popup.menu.add(R.string.feedback_github_issues)
                 popup.menu.add(R.string.send_to)
                 popup.setOnMenuItemClickListener {
                     val uri = file.makeContentUri()
                     when (popup.menu.indexOf(it)) {
-                        0 -> Feedbacks.feedbackByEmail(uri)
+                        0 -> Feedbacks.openIssues(this)
 
                         1 -> launchIntentSafely(
                             Intent.createChooser(
