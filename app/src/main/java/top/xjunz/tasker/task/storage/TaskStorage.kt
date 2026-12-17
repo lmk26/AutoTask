@@ -5,6 +5,8 @@
 package top.xjunz.tasker.task.storage
 
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.ExperimentalSerializationApi
 import kotlinx.serialization.encodeToString
@@ -45,7 +47,10 @@ object TaskStorage {
     // Suffixes written by the original app; no longer accepted on import.
     val LEGACY_SUFFIXES = arrayOf(".xtsk", ".xtsks")
 
+    @Volatile
     var storageTaskLoaded = false
+
+    private val loadMutex = Mutex()
 
     var presetTaskLoaded = false
         private set
@@ -191,47 +196,52 @@ object TaskStorage {
 
     @OptIn(ExperimentalSerializationApi::class)
     suspend fun loadAllTasks() {
-        if (!storageDir.isDirectory) return
-        if (!storageDir.exists()) return
-        val uppercaseSuffix = X_TASK_FILE_SUFFIX.uppercase()
-        withContext(Dispatchers.IO) {
-            storageDir.listFiles(
-                FileFilter {
-                    it.name.length == 13 && (it.name.endsWith(X_TASK_FILE_SUFFIX)
-                            || it.name.endsWith(uppercaseSuffix))
-                }
-            )?.forEach { file ->
-                val flag = file.name[7].digitToIntOrNull()
-                val isEnabled = if (flag == 0) false else if (flag == 1) true else return@forEach
-                file.inputStream().use {
-                    runCatching {
-                        val dto = XTaskJson.decodeFromStream<XTaskDTO>(it)
-                        val prevVC16 = dto.metadata.version < 16
-                        check(dto.verifyChecksum()) {
-                            "Checksum mismatch for xtsk file ${file.path}(${dto.metadata.title})!"
+        if (storageTaskLoaded) return
+        loadMutex.withLock {
+            if (storageTaskLoaded) return
+            withContext(Dispatchers.IO) {
+                AppletOptionFactory.preloadIfNeeded()
+                if (storageDir.isDirectory && storageDir.exists()) {
+                    val uppercaseSuffix = X_TASK_FILE_SUFFIX.uppercase()
+                    storageDir.listFiles(
+                        FileFilter {
+                            it.name.length == 13 && (it.name.endsWith(X_TASK_FILE_SUFFIX)
+                                    || it.name.endsWith(uppercaseSuffix))
                         }
-                        val task: XTask
-                        if (prevVC16) {
-                            task = dto.toXTaskPrevVersionCode16(AppletOptionFactory)
-                            // Mark outdated task files with '.pv16' suffix
-                            file.renameTo(File(file.parentFile, file.name + ".pv16"))
-                            // Persist the updated task file
-                            persistTask(task.updatePrevVersion16(), isEnabled)
-                        } else {
-                            task = dto.toXTask(AppletOptionFactory, true)
+                    )?.forEach { file ->
+                        val flag = file.name[7].digitToIntOrNull()
+                        val isEnabled = if (flag == 0) false else if (flag == 1) true else return@forEach
+                        file.inputStream().use {
+                            runCatching {
+                                val dto = XTaskJson.decodeFromStream<XTaskDTO>(it)
+                                val prevVC16 = dto.metadata.version < 16
+                                check(dto.verifyChecksum()) {
+                                    "Checksum mismatch for xtsk file ${file.path}(${dto.metadata.title})!"
+                                }
+                                val task: XTask
+                                if (prevVC16) {
+                                    task = dto.toXTaskPrevVersionCode16(AppletOptionFactory)
+                                    // Mark outdated task files with '.pv16' suffix
+                                    file.renameTo(File(file.parentFile, file.name + ".pv16"))
+                                    // Persist the updated task file
+                                    persistTask(task.updatePrevVersion16(), isEnabled)
+                                } else {
+                                    task = dto.toXTask(AppletOptionFactory, true)
+                                }
+                                addTask(task)
+                                if (isEnabled) {
+                                    LocalTaskManager.enableResidentTask(task)
+                                }
+                            }.onFailure {
+                                //file.renameTo(File(file.parentFile, file.name + ".brk"))
+                                it.logcatStackTrace()
+                            }
                         }
-                        addTask(task)
-                        if (isEnabled) {
-                            LocalTaskManager.enableResidentTask(task)
-                        }
-                    }.onFailure {
-                        //file.renameTo(File(file.parentFile, file.name + ".brk"))
-                        it.logcatStackTrace()
                     }
                 }
+                storageTaskLoaded = true
+                LocalTaskManager.isInitialized = true
             }
-            storageTaskLoaded = true
-            LocalTaskManager.isInitialized = true
         }
     }
 

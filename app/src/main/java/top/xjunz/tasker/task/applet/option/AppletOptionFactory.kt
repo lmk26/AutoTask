@@ -41,6 +41,7 @@ import top.xjunz.tasker.task.applet.option.registry.VibrationActionRegistry
  */
 object AppletOptionFactory : AppletFactory {
 
+    @Volatile
     private var preloaded = false
 
     val flowRegistry = BootstrapOptionRegistry()
@@ -189,6 +190,7 @@ object AppletOptionFactory : AppletFactory {
         return ret
     }
 
+    @Synchronized
     fun preloadIfNeeded() {
         if (!preloaded) {
             allRegistries.forEach {

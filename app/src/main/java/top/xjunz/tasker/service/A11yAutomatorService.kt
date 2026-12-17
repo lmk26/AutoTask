@@ -13,6 +13,7 @@ import android.app.UiAutomationHidden
 import android.content.res.Configuration
 import android.graphics.Bitmap
 import android.graphics.Rect
+import android.os.Handler
 import android.os.IBinder
 import android.os.Looper
 import android.os.ParcelFileDescriptor
@@ -25,6 +26,8 @@ import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.LifecycleRegistry
 import androidx.lifecycle.MutableLiveData
+import androidx.lifecycle.lifecycleScope
+import kotlinx.coroutines.launch
 import top.xjunz.shared.ktx.casted
 import top.xjunz.shared.trace.logcat
 import top.xjunz.shared.trace.logcatStackTrace
@@ -47,6 +50,7 @@ import top.xjunz.tasker.task.runtime.ITaskCompletionCallback
 import top.xjunz.tasker.task.runtime.LocalTaskManager
 import top.xjunz.tasker.task.runtime.OneshotTaskScheduler
 import top.xjunz.tasker.task.runtime.ResidentTaskScheduler
+import top.xjunz.tasker.task.storage.TaskStorage
 import top.xjunz.tasker.uiautomator.A11yGestureController
 import top.xjunz.tasker.util.ReflectionUtil.requireFieldFromSuperClass
 import java.lang.ref.WeakReference
@@ -68,7 +72,11 @@ class A11yAutomatorService : AccessibilityService(), AutomatorService, IUiAutoma
         /**
          * Indicate that the service is served as [FloatingInspector].
          */
-        var FLAG_REQUEST_INSPECTOR_MODE: Boolean = true
+        var FLAG_REQUEST_INSPECTOR_MODE: Boolean = false
+
+        private const val MAX_CONNECT_RETRIES = 3
+
+        private val CONNECT_RETRY_DELAYS_MS = longArrayOf(1000L, 2000L, 4000L)
 
         private var instance: WeakReference<A11yAutomatorService>? = null
 
@@ -131,6 +139,10 @@ class A11yAutomatorService : AccessibilityService(), AutomatorService, IUiAutoma
 
     private var callbacks: AccessibilityServiceHidden.Callbacks? = null
 
+    private val connectRetryHandler by lazy { Handler(mainLooper) }
+
+    private var isDestroyed = false
+
     lateinit var inspector: FloatingInspector
         private set
 
@@ -151,17 +163,25 @@ class A11yAutomatorService : AccessibilityService(), AutomatorService, IUiAutoma
 
     override fun onServiceConnected() {
         super.onServiceConnected()
+        isDestroyed = false
+        val requestInspectorMode = FLAG_REQUEST_INSPECTOR_MODE
+        FLAG_REQUEST_INSPECTOR_MODE = false
         logcat(
             "A11yAutomatorService: connected, version=${BuildConfig.VERSION_NAME}" +
                 "(${BuildConfig.VERSION_CODE}) sdk=${android.os.Build.VERSION.SDK_INT} " +
-                "mode=${OperatingMode.CURRENT}"
+                "mode=${OperatingMode.CURRENT} requestInspector=$requestInspectorMode"
         )
+        val shouldRunWorker = !requestInspectorMode &&
+            OperatingMode.CURRENT == OperatingMode.Accessibility
+        initializeService(shouldRunWorker, retryAttempt = 0)
+    }
+
+    private fun initializeService(shouldRunWorker: Boolean, retryAttempt: Int) {
+        if (isDestroyed) return
         try {
             // In Shizuku mode the accessibility service is only the overlay/bubble
             // context: resident tasks run in the privileged process, so never enter
             // worker mode here (it would double-schedule tasks in the app process).
-            val shouldRunWorker = !FLAG_REQUEST_INSPECTOR_MODE &&
-                    OperatingMode.CURRENT == OperatingMode.Accessibility
             isInspectorMode = !shouldRunWorker
             instance = WeakReference(this)
 
@@ -177,12 +197,28 @@ class A11yAutomatorService : AccessibilityService(), AutomatorService, IUiAutoma
             lifecycleRegistry.currentState = Lifecycle.State.STARTED
 
             startTimestamp = System.currentTimeMillis()
+            if (shouldRunWorker) {
+                ensureTasksLoaded()
+            }
         } catch (t: Throwable) {
             t.logcatStackTrace()
-            LAUNCH_ERROR.value = t
-            destroy()
-        } finally {
-            FLAG_REQUEST_INSPECTOR_MODE = true
+            if (retryAttempt < MAX_CONNECT_RETRIES && !isDestroyed) {
+                val delayMs = CONNECT_RETRY_DELAYS_MS[retryAttempt]
+                logcat("A11yAutomatorService: init failed, retrying in ${delayMs}ms (attempt=${retryAttempt + 1})")
+                connectRetryHandler.postDelayed({
+                    initializeService(shouldRunWorker, retryAttempt + 1)
+                }, delayMs)
+            } else {
+                // 不在异常时主动 disableSelf()，避免开机早期或瞬时异常导致系统直接关闭无障碍权限
+                LAUNCH_ERROR.value = t
+            }
+        }
+    }
+
+    private fun ensureTasksLoaded() {
+        if (TaskStorage.storageTaskLoaded) return
+        lifecycleScope.launch {
+            TaskStorage.loadAllTasks()
         }
     }
 
@@ -201,6 +237,7 @@ class A11yAutomatorService : AccessibilityService(), AutomatorService, IUiAutoma
     fun switchToWorkerMode() {
         isInspectorMode = false
         prepareWorkerMode(Preferences.enableWakeLock)
+        ensureTasksLoaded()
     }
 
     fun showFloatingInspector(mode: InspectorMode) {
@@ -281,6 +318,8 @@ class A11yAutomatorService : AccessibilityService(), AutomatorService, IUiAutoma
 
     override fun onDestroy() {
         super.onDestroy()
+        isDestroyed = true
+        connectRetryHandler.removeCallbacksAndMessages(null)
         eventDispatcher.destroy()
         if (overlayToastBridgeLazy.isInitialized()) {
             overlayToastBridge.destroy()
@@ -321,7 +360,9 @@ class A11yAutomatorService : AccessibilityService(), AutomatorService, IUiAutoma
     }
 
     override fun disconnect() {
-        destroy()
+        // UiAutomation.disconnect() 会在 onDestroy() 时回调此处，切勿调用 disableSelf()，
+        // 否则系统重启或重建无障碍服务时会自动注销无障碍权限
+        callbacks = null
     }
 
     override fun destroy() {

@@ -69,9 +69,6 @@ object A11yAutomatorServiceController : ServiceController<A11yAutomatorService>(
     }
 
     override fun syncStatus() {
-        if (service == null) {
-            A11yAutomatorService.FLAG_REQUEST_INSPECTOR_MODE = true
-        }
         RUNNING_STATE.value = service != null
     }
 

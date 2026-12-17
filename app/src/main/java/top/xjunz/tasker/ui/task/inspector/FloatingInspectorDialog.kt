@@ -122,6 +122,9 @@ class FloatingInspectorDialog : BaseBottomSheetDialog<DialogFloatingInspectorBin
             viewModelScope.launch {
                 try {
                     isBinding.value = true
+                    if (A11yAutomatorService.get() == null) {
+                        A11yAutomatorService.FLAG_REQUEST_INSPECTOR_MODE = true
+                    }
                     enableA11yServiceRemoteExecCmd()
                     // Wait for the service to be pulled up
                     val start = SystemClock.uptimeMillis()
@@ -204,6 +207,9 @@ class FloatingInspectorDialog : BaseBottomSheetDialog<DialogFloatingInspectorBin
     }
 
     private fun launchAccessibilitySettings() {
+        if (A11yAutomatorService.get() == null) {
+            A11yAutomatorService.FLAG_REQUEST_INSPECTOR_MODE = true
+        }
         toast(R.string.pls_start_a11y_service_manually)
         launchIntentSafely(
             accessibilitySettingsLauncher, Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS)

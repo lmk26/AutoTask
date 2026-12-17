@@ -13,6 +13,7 @@ import android.os.IBinder
 import android.os.IInterface
 import android.os.ResultReceiver
 import android.os.SharedMemory
+import kotlinx.coroutines.runBlocking
 import rikka.shizuku.Shizuku
 import top.xjunz.tasker.BuildConfig
 import top.xjunz.tasker.Preferences
@@ -23,6 +24,7 @@ import top.xjunz.tasker.service.IRemoteAutomatorService
 import top.xjunz.tasker.service.IRemoteLogSink
 import top.xjunz.tasker.service.ShizukuAutomatorService
 import top.xjunz.tasker.task.runtime.LocalTaskManager
+import top.xjunz.tasker.task.storage.TaskStorage
 
 
 /**
@@ -78,6 +80,11 @@ object ShizukuAutomatorServiceController : ShizukuServiceController<ShizukuAutom
 
     private fun doFinally(remote: IRemoteAutomatorService) {
         val rtm = remote.taskManager
+        if (!TaskStorage.storageTaskLoaded) {
+            runBlocking {
+                TaskStorage.loadAllTasks()
+            }
+        }
         LocalTaskManager.setRemotePeer(rtm)
         if (!rtm.isInitialized) {
             rtm.initialize(LocalTaskManager.getEnabledResidentTasks().map { it.toDTO() })
