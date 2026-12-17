@@ -34,7 +34,7 @@ object PrivilegedTraceLog {
     fun log(message: String) {
         if (!TraceFileLog.enabled) return
         synchronized(lock) {
-            runCatching {
+            try {
                 if (traceFile.length() > MAX_SIZE_BYTES) {
                     val bytes = traceFile.readBytes()
                     traceFile.writeBytes(
@@ -45,7 +45,7 @@ object PrivilegedTraceLog {
                     )
                 }
                 traceFile.appendText("${timeFormat.format(Date())} $message\n")
-            }
+            } catch (_: Throwable) {}
         }
     }
 }

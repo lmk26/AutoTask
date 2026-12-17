@@ -24,7 +24,7 @@ abstract class Criterion<T, V> : Applet() {
     protected val isScoped by lazy {
         var p = parent
         while (p is ContainerFlow) {
-            p = p?.parent
+            p = p.parent
         }
         p is ScopeFlow<*>
     }

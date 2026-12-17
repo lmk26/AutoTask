@@ -35,7 +35,7 @@ internal object PrivilegedAutomatorBinderHelper {
                 override fun onReceiveResult(resultCode: Int, resultData: Bundle?) {
                     if (resultCode < 0) {
                         onError(resultData?.getString(ShizukuAutomatorService.KEY_CONNECTION_ERROR))
-                        runCatching { remote.destroy() }
+                        try { remote.destroy() } catch (_: Throwable) {}
                     } else {
                         try {
                             remote.setPremiumContextStoragePath(PremiumMixin.premiumContextStoragePath)
@@ -49,7 +49,7 @@ internal object PrivilegedAutomatorBinderHelper {
                             finalizeConnection(remote, onReady)
                         } catch (e: Throwable) {
                             onError(e)
-                            runCatching { remote.destroy() }
+                            try { remote.destroy() } catch (_: Throwable) {}
                         }
                     }
                 }
@@ -72,21 +72,21 @@ internal object PrivilegedAutomatorBinderHelper {
             rtm.initialize(LocalTaskManager.getEnabledResidentTasks().map { it.toDTO() })
         }
         // 同步调试日志开关到特权进程
-        runCatching {
+        try {
             remote.setDebugLogEnabled(Preferences.enableDebugLog)
-        }
+        } catch (_: Throwable) {}
         // 同步 Shell 命令超时时间到特权进程
-        runCatching {
+        try {
             remote.setShellCommandTimeoutMillis(Preferences.shellCommandTimeoutMillis.toLong())
-        }
+        } catch (_: Throwable) {}
         // 注册日志转发回调，由主进程写入 trace.log
-        runCatching {
+        try {
             remote.registerLogSink(object : IRemoteLogSink.Stub() {
                 override fun log(message: String?) {
                     if (message != null) TraceFileLog.log(message)
                 }
             })
-        }
+        } catch (_: Throwable) {}
         onReady(ShizukuAutomatorService(remote))
     }
 }

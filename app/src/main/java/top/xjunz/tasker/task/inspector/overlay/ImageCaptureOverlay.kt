@@ -265,10 +265,10 @@ class ImageCaptureOverlay(inspector: FloatingInspector) :
      * another app, so close it and bring the tasker UI to the front.
      */
     private fun returnToApp() {
-        runCatching {
+        try {
             a11yAutomatorService.destroyFloatingInspector()
-        }
-        runCatching {
+        } catch (_: Throwable) {}
+        try {
             val intent = top.xjunz.tasker.app.packageManager
                 .getLaunchIntentForPackage(top.xjunz.tasker.app.packageName)?.apply {
                     addFlags(
@@ -277,7 +277,7 @@ class ImageCaptureOverlay(inspector: FloatingInspector) :
                     )
                 }
             top.xjunz.tasker.app.startActivity(intent)
-        }
+        } catch (_: Throwable) {}
     }
 
     private fun cancelCapture() {
@@ -302,8 +302,8 @@ class ImageCaptureOverlay(inspector: FloatingInspector) :
         // The capture is done (confirmed or cancelled): stop the foreground
         // projection service so its "正在截取屏幕…" notification disappears
         // instead of lingering in the notification bar.
-        runCatching {
+        try {
             top.xjunz.tasker.service.ProjectionCaptureService.stopCapture(top.xjunz.tasker.app)
-        }
+        } catch (_: Throwable) {}
     }
 }

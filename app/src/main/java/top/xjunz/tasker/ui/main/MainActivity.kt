@@ -155,10 +155,10 @@ class MainActivity : AppCompatActivity(), DialogStackManager.Callback {
         // therefore takes effect immediately for the current task, and survives relaunches
         // because it is applied on every create.
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
-            runCatching {
+            try {
                 val am = getSystemService(ActivityManager::class.java)
                 am?.appTasks?.firstOrNull()?.setExcludeFromRecents(Preferences.hideFromRecents)
-            }
+            } catch (_: Throwable) {}
         }
         val lightTheme = resources.getBoolean(R.bool.lightTheme)
         if ((lightTheme && Preferences.nightMode == AppCompatDelegate.MODE_NIGHT_YES)
@@ -221,9 +221,9 @@ class MainActivity : AppCompatActivity(), DialogStackManager.Callback {
                 )
             )
         }.onFailure {
-            runCatching {
+            try {
                 startActivity(Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS))
-            }
+            } catch (_: Throwable) {}
         }
     }
 
@@ -253,7 +253,7 @@ class MainActivity : AppCompatActivity(), DialogStackManager.Callback {
         serviceController.syncStatus()
         // 保持手动触发悬浮球常驻：它只在当前前台应用配了对应的手动触发任务时才显示。
         if (!ManualTriggerForegroundService.isRunning) {
-            runCatching { ManualTriggerForegroundService.start(this) }
+            try { ManualTriggerForegroundService.start(this) } catch (_: Throwable) {}
         }
     }
 
@@ -763,7 +763,7 @@ class MainActivity : AppCompatActivity(), DialogStackManager.Callback {
     }
 
     private fun dismissUpdateDownloadDialog() {
-        runCatching { updateProgressDialog?.dismiss() }
+        try { updateProgressDialog?.dismiss() } catch (_: Throwable) {}
         updateProgressDialog = null
         updateProgressBinding = null
     }
@@ -791,14 +791,14 @@ class MainActivity : AppCompatActivity(), DialogStackManager.Callback {
             makeSimplePromptDialog(
                 msg = R.string.prompt_allow_install_unknown,
                 positiveAction = {
-                    runCatching {
+                    try {
                         startActivity(
                             Intent(
                                 Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES,
                                 Uri.parse("package:$packageName")
                             )
                         )
-                    }
+                    } catch (_: Throwable) {}
                 }
             ).show()
             return
@@ -873,6 +873,7 @@ class MainActivity : AppCompatActivity(), DialogStackManager.Callback {
     }
 
     /** Plain (already-compatible) import: parse, then show the picker. */
+    @OptIn(ExperimentalSerializationApi::class)
     private fun loadTasks(uris: List<Uri>): List<XTask> {
         val tasks = arrayListOf<XTask>()
         for (uri in uris) {

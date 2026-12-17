@@ -13,7 +13,7 @@ import java.lang.reflect.ParameterizedType
 object ReflectionUtil {
 
     fun <T : Any> Any.requireFieldFromSuperClass(fieldName: String): T {
-        return javaClass.superclass.getDeclaredField(fieldName).apply {
+        return requireNotNull(javaClass.superclass).getDeclaredField(fieldName).apply {
             isAccessible = true
         }.get(this)!!.casted()
     }
@@ -29,7 +29,7 @@ object ReflectionUtil {
     }
 
     fun <T> Any.invokeSuperMethod(methodName: String, vararg args: Any?): T {
-        return javaClass.superclass.getDeclaredMethod(methodName).also {
+        return requireNotNull(javaClass.superclass).getDeclaredMethod(methodName).also {
             it.isAccessible = true
         }.invoke(this, *args)!!.casted()
     }

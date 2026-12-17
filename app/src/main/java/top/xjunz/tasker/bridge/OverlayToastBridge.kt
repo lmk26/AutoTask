@@ -133,7 +133,7 @@ class OverlayToastBridge(looper: Looper) {
         handler.post {
             if (!::textView.isInitialized || !textView.isVisible) {
                 if (isTouchViewAttached) {
-                    runCatching { windowManager.removeView(touchView) }
+                    try { windowManager.removeView(touchView) } catch (_: Throwable) {}
                     isTouchViewAttached = false
                 }
                 return@post
@@ -147,7 +147,7 @@ class OverlayToastBridge(looper: Looper) {
                         WindowManager.LayoutParams.FLAG_NOT_TOUCH_MODAL
             }
             if (isTouchViewAttached) {
-                runCatching { windowManager.updateViewLayout(touchView, params) }
+                try { windowManager.updateViewLayout(touchView, params) } catch (_: Throwable) {}
             } else {
                 isTouchViewAttached = runCatching { windowManager.addView(touchView, params) }
                     .isSuccess
@@ -304,7 +304,7 @@ class OverlayToastBridge(looper: Looper) {
 
     fun destroy() {
         if (isTouchViewAttached) {
-            runCatching { windowManager.removeView(touchView) }
+            try { windowManager.removeView(touchView) } catch (_: Throwable) {}
             isTouchViewAttached = false
         }
         if (container.isAttachedToWindow) {

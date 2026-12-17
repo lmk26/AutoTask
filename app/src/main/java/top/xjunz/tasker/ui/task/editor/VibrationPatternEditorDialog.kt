@@ -133,15 +133,15 @@ class VibrationPatternEditorDialog : BaseDialogFragment<DialogVibrationPatternEd
             RecyclerView.ViewHolder(binding.root) {
             init {
                 binding.etVibDuration.doAfterTextChanged {
-                    viewModel.vibrationDurations[adapterPosition] =
+                    viewModel.vibrationDurations[bindingAdapterPosition] =
                         binding.etVibDuration.textString.toLongOrNull() ?: -1
                 }
                 binding.etVibStrength.doAfterTextChanged {
-                    viewModel.vibrationStrengths[adapterPosition] =
+                    viewModel.vibrationStrengths[bindingAdapterPosition] =
                         binding.etVibStrength.textString.toIntOrNull() ?: -1
                 }
                 binding.btnAdd.setNoDoubleClickListener {
-                    val pos = adapterPosition
+                    val pos = bindingAdapterPosition
                     val popup =
                         androidx.appcompat.widget.PopupMenu(requireContext(), it, Gravity.CENTER)
                     popup.menu.add(R.string.add_before)
@@ -165,7 +165,7 @@ class VibrationPatternEditorDialog : BaseDialogFragment<DialogVibrationPatternEd
                     popup.show()
                 }
                 binding.btnDelete.setNoDoubleClickListener {
-                    val pos = adapterPosition
+                    val pos = bindingAdapterPosition
                     if (itemCount > 1) {
                         viewModel.vibrationStrengths.removeAt(pos)
                         viewModel.vibrationDurations.removeAt(pos)

@@ -290,9 +290,9 @@ class AboutFragment : BaseFragment<FragmentAboutBinding>(), ScrollTarget,
                     // Keep the privileged process in sync; it cannot read the shared
                     // preferences itself. The remote service may be dead at this moment,
                     // so swallow the binder failure instead of crashing the UI.
-                    runCatching {
+                    try {
                         remoteAutomatorService?.setShellCommandTimeoutMillis(millis)
-                    }
+                    } catch (_: Throwable) {}
                     updateOption()
                     toast(R.string.shell_command_timeout_changed.format((millis / 1000).toInt()))
                     true
@@ -303,11 +303,11 @@ class AboutFragment : BaseFragment<FragmentAboutBinding>(), ScrollTarget,
             MainOption.HideFromRecents -> {
                 Preferences.hideFromRecents = !Preferences.hideFromRecents
                 // Apply immediately to the running task instead of waiting for a relaunch.
-                runCatching {
+                try {
                     activity?.getSystemService(android.app.ActivityManager::class.java)
                         ?.appTasks?.firstOrNull()
                         ?.setExcludeFromRecents(Preferences.hideFromRecents)
-                }
+                } catch (_: Throwable) {}
                 updateOption()
                 if (Preferences.hideFromRecents) toast(R.string.tip_hide_from_recents)
             }
@@ -376,10 +376,10 @@ class AboutFragment : BaseFragment<FragmentAboutBinding>(), ScrollTarget,
                     // cannot read the shared preferences itself. The remote
                     // service may be dead at this moment, so swallow the binder
                     // failure instead of crashing the UI.
-                    runCatching {
+                    try {
                         remoteAutomatorService
                             ?.setDebugLogEnabled(enabled)
-                    }
+                    } catch (_: Throwable) {}
                     updateOption()
                 }
                 if (Preferences.enableDebugLog) {

@@ -104,7 +104,7 @@ class VarargTextEditorDialog : BaseDialogFragment<DialogVarargTextEditorBinding>
     private val adapter: Adapter<*> by lazy {
         inlineAdapter(viewModel.args, ItemVarargTextBinding::class.java, {
             binding.root.setNoDoubleClickListener {
-                val position = adapterPosition
+                val position = bindingAdapterPosition
                 val arg = viewModel.args[position]
                 if (arg.isSpecified) {
                     if (arg.isReference) {
@@ -127,7 +127,7 @@ class VarargTextEditorDialog : BaseDialogFragment<DialogVarargTextEditorBinding>
                 }
             }
             binding.ibAdd.setNoDoubleClickListener { btn ->
-                val curArg = viewModel.args[adapterPosition]
+                val curArg = viewModel.args[bindingAdapterPosition]
                 if (curArg.isSpecified) {
                     val popup = PopupMenu(requireContext(), btn)
                     popup.menu.add(R.string.add_before)
@@ -136,17 +136,17 @@ class VarargTextEditorDialog : BaseDialogFragment<DialogVarargTextEditorBinding>
                         val emptyArg = Arg()
                         when (it.title?.toString()) {
                             R.string.add_before.str -> {
-                                viewModel.args.add(adapterPosition, emptyArg)
-                                adapter.notifyItemInserted(adapterPosition)
+                                viewModel.args.add(bindingAdapterPosition, emptyArg)
+                                adapter.notifyItemInserted(bindingAdapterPosition)
                             }
 
                             R.string.add_after.str -> {
-                                if (adapterPosition == viewModel.args.lastIndex) {
+                                if (bindingAdapterPosition == viewModel.args.lastIndex) {
                                     viewModel.args.add(emptyArg)
                                 } else {
-                                    viewModel.args.add(adapterPosition + 1, emptyArg)
+                                    viewModel.args.add(bindingAdapterPosition + 1, emptyArg)
                                 }
-                                adapter.notifyItemInserted(adapterPosition + 1)
+                                adapter.notifyItemInserted(bindingAdapterPosition + 1)
                             }
                         }
                         return@setOnMenuItemClickListener true
@@ -154,12 +154,12 @@ class VarargTextEditorDialog : BaseDialogFragment<DialogVarargTextEditorBinding>
                     popup.show()
                 } else {
                     val emptyArg = Arg()
-                    if (adapterPosition == viewModel.args.lastIndex) {
+                    if (bindingAdapterPosition == viewModel.args.lastIndex) {
                         viewModel.args.add(emptyArg)
                     } else {
-                        viewModel.args.add(adapterPosition + 1, emptyArg)
+                        viewModel.args.add(bindingAdapterPosition + 1, emptyArg)
                     }
-                    adapter.notifyItemInserted(adapterPosition + 1)
+                    adapter.notifyItemInserted(bindingAdapterPosition + 1)
                 }
             }
             binding.ibRemove.setNoDoubleClickListener {
@@ -173,9 +173,9 @@ class VarargTextEditorDialog : BaseDialogFragment<DialogVarargTextEditorBinding>
                     }
                 } else {
                     it.rootView.beginAutoTransition()
-                    changedIndex = adapterPosition
-                    changedItem = viewModel.args.removeAt(adapterPosition)
-                    adapter.notifyItemRemoved(adapterPosition)
+                    changedIndex = bindingAdapterPosition
+                    changedItem = viewModel.args.removeAt(bindingAdapterPosition)
+                    adapter.notifyItemRemoved(bindingAdapterPosition)
                 }
                 if (changedItem != null) {
                     val snackBar = Snackbar.make(

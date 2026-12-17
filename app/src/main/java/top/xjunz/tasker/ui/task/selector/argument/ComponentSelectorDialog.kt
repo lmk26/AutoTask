@@ -87,7 +87,7 @@ class ComponentSelectorDialog : BaseDialogFragment<DialogComponentSelectorBindin
                 }
                 binding.root.setNoDoubleClickListener {
                     viewModel.itemToRemove.value =
-                        viewModel.selectedPackages.reversed()[adapterPosition]
+                        viewModel.selectedPackages.reversed()[bindingAdapterPosition]
                 }
             }) { b, p, _ ->
             val pkgName = viewModel.selectedPackages[viewModel.selectedPackages.lastIndex - p]
@@ -111,7 +111,7 @@ class ComponentSelectorDialog : BaseDialogFragment<DialogComponentSelectorBindin
                 binding.tvBadge.isVisible = false
                 binding.root.setNoDoubleClickListener {
                     viewModel.itemToRemove.value =
-                        viewModel.selectedActivities.reversed()[adapterPosition]
+                        viewModel.selectedActivities.reversed()[bindingAdapterPosition]
                 }
             }) { b, p, _ ->
             val comp = viewModel.selectedActivities[viewModel.selectedActivities.lastIndex - p]

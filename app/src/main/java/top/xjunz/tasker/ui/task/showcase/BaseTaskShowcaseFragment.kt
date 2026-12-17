@@ -82,16 +82,16 @@ abstract class BaseTaskShowcaseFragment : BaseFragment<FragmentTaskShowcaseBindi
             binding.msEnabled.setOnInteractiveCheckedChangedListener { v, isChecked ->
                 // Do not toggle the Switch instantly, because we want a confirmation.
                 v.isChecked = !isChecked
-                viewModel.requestToggleTask.value = taskList[adapterPosition]
+                viewModel.requestToggleTask.value = taskList[bindingAdapterPosition]
             }
             binding.ibDelete.setNoDoubleClickListener {
-                viewModel.requestDeleteTask.value = taskList[adapterPosition]
+                viewModel.requestDeleteTask.value = taskList[bindingAdapterPosition]
             }
             binding.ibRun.setNoDoubleClickListener {
-                viewModel.requestToggleTask.value = taskList[adapterPosition]
+                viewModel.requestToggleTask.value = taskList[bindingAdapterPosition]
             }
             binding.ibSnapshot.setNoDoubleClickListener {
-                val task = taskList[adapterPosition]
+                val task = taskList[bindingAdapterPosition]
                 if (LocalTaskManager.getSnapshotCount(task) == 0) {
                     toast(R.string.no_task_snapshots)
                     return@setNoDoubleClickListener
@@ -99,14 +99,14 @@ abstract class BaseTaskShowcaseFragment : BaseFragment<FragmentTaskShowcaseBindi
                 viewModel.requestTrackTask.value = task
             }
             binding.ibBackup.setNoDoubleClickListener {
-                val task = taskList[adapterPosition]
+                val task = taskList[bindingAdapterPosition]
                 showBackupSheet(task)
             }
             binding.ibEdit.setNoDoubleClickListener {
-                viewModel.requestEditTask.value = taskList[adapterPosition] to null
+                viewModel.requestEditTask.value = taskList[bindingAdapterPosition] to null
             }
             binding.ibShare.setNoDoubleClickListener {
-                val task = taskList[adapterPosition]
+                val task = taskList[bindingAdapterPosition]
                 val origin = task.fileOnStorage
                 val target = File(
                     app.getSharedFileCacheDir(),
@@ -126,8 +126,8 @@ abstract class BaseTaskShowcaseFragment : BaseFragment<FragmentTaskShowcaseBindi
                 viewHolder: ViewHolder,
                 target: ViewHolder
             ): Boolean {
-                val from = viewHolder.adapterPosition
-                val to = target.adapterPosition
+                val from = viewHolder.bindingAdapterPosition
+                val to = target.bindingAdapterPosition
                 if (from < 0 || to < 0) return false
                 Collections.swap(taskList, from, to)
                 adapter.notifyItemMoved(from, to)

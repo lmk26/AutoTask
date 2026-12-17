@@ -166,6 +166,6 @@ fun AccessibilityNodeInfo.ensureRefresh() {
             return@runCatching
         }
         refresh()
-    }
+    }.let {}
 }
 

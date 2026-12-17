@@ -462,7 +462,7 @@ class AppletOperationMenuHelper(
             if (escaped != null) {
                 append(
                     R.string.test_rules_error.format(
-                        "${escaped?.javaClass?.simpleName}: ${escaped?.message}"
+                        "${escaped.javaClass.simpleName}: ${escaped.message}"
                     )
                 )
             }

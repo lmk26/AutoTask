@@ -67,7 +67,7 @@ class EnumSelectorDialog : BaseDialogFragment<DialogEnumSelectorBinding>() {
     private val adapter: Adapter<*> by lazy {
         inlineAdapter(viewModel.enum, ItemEnumSelectorBinding::class.java, {
             itemView.setNoDoubleClickListener {
-                viewModel.toggleSelection(adapterPosition)
+                viewModel.toggleSelection(bindingAdapterPosition)
             }
         }) { b, p, i ->
             b.tvTitle.text = i

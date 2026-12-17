@@ -111,7 +111,7 @@ class ChangelogDialog : BaseDialogFragment<DialogChangelogBinding>() {
      */
     @SuppressLint("SetJavaScriptEnabled")
     private fun launchConfetti() {
-        runCatching {
+        try {
             val webView = WebView(requireContext()).apply {
                 settings.javaScriptEnabled = true
                 settings.domStorageEnabled = true
@@ -127,12 +127,12 @@ class ChangelogDialog : BaseDialogFragment<DialogChangelogBinding>() {
             webView.layout(0, 0, host.width, host.height)
             (host.overlay as ViewGroupOverlay).add(webView)
             webView.doOnPreDraw {
-                runCatching { webView.loadUrl(CANNON_PAGE) }
+                try { webView.loadUrl(CANNON_PAGE) } catch (_: Throwable) {}
             }
             host.postDelayed({
-                runCatching { (host.overlay as ViewGroupOverlay).remove(webView) }
-                runCatching { webView.destroy() }
+                try { (host.overlay as ViewGroupOverlay).remove(webView) } catch (_: Throwable) {}
+                try { webView.destroy() } catch (_: Throwable) {}
             }, CANNON_LIFETIME_MILLS)
-        }
+        } catch (_: Throwable) {}
     }
 }

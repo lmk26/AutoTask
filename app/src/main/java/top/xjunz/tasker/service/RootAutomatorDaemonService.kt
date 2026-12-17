@@ -16,9 +16,9 @@ class RootAutomatorDaemonService : RootService() {
     override fun onCreate() {
         super.onCreate()
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
-            runCatching {
+            try {
                 HiddenApiBypass.addHiddenApiExemptions("")
-            }
+            } catch (_: Throwable) {}
         }
     }
 

@@ -72,7 +72,7 @@ object MediaProjectionScreenshot {
      * Returns true when the service pipeline is up.
      */
     fun startCaptureService(resultCode: Int, data: Intent): Boolean {
-        if (resultCode != Activity.RESULT_OK || data == null) {
+        if (resultCode != Activity.RESULT_OK) {
             TraceFileLog.log("$TAG: invalid result resultCode=$resultCode")
             return false
         }

@@ -27,7 +27,7 @@ class ActivityInfoAdapter(
         ViewHolder(binding.root) {
         init {
             binding.root.setNoDoubleClickListener {
-                host.onActivityItemClicked(activitiesInfo[adapterPosition], binding)
+                host.onActivityItemClicked(activitiesInfo[bindingAdapterPosition], binding)
             }
         }
     }

@@ -23,7 +23,7 @@
     <string name="not_contains_text">不包含指定文本</string>
     <string name="in_app_collection">%s在应用名单中</string>
     <string name="not_in_app_collection">%s不在应用名单中</string>
-    <string name="format_range">%s至%s</string>
+    <string name="format_range">%1$s至%2$s</string>
     <string name="to_lower_case">将英文字母全部转为小写</string>
     <string name="trim">去除空格</string>
     <string name="on_package_entered">进入应用程序时</string>
@@ -89,7 +89,7 @@
     <string name="in_battery_capacity_range">电池电量在指定范围内</string>
     <string name="not_in_battery_capacity_range">电池电量不在指定范围内</string>
 
-    <string name="format_pkg_collection_desc">%s等共%d个应用程序</string>
+    <string name="format_pkg_collection_desc">%1$s等共%2$d个应用程序</string>
     <string name="format_act_collection_desc">已指定%d个页面</string>
     <string name="format_clear_selected_pkg">清空共%d个应用程序</string>
     <string name="format_clear_selected_act">清空共%d个页面</string>
@@ -98,7 +98,7 @@
     <string name="press_back">点击返回键</string>
     <string name="press_recent">打开最近任务列表</string>
     <string name="press_home">回到桌面</string>
-    <string name="format_perform_input_text">向%s中输入%s</string>
+    <string name="format_perform_input_text">向%1$s中输入%2$s</string>
     <string name="perform_input_ref_text">匹配并输入文字(仅限文本框)</string>
     <string name="force_stop_current_app">强行停止当前应用</string>
 
@@ -131,7 +131,7 @@
     <string name="clean_background">清理后台</string>
     <string name="clean_background_exclude_apps">排除的应用（不清理）</string>
     <string name="adjust_volume">调节音量</string>
-    <string name="format_adjust_volume_co">调节%s音量到%s%%</string>
+    <string name="format_adjust_volume_co">调节%1$s音量到%2$s%%</string>
     <string name="show_volume_adjust_ui">弹出音量调节窗口</string>
     <string name="volume_percent">音量百分比</string>
     <string name="audio_stream_type">音量类型</string>
@@ -145,11 +145,11 @@
     <string name="wait_play_completion">等待播放完成</string>
     <string name="help_play_sound">适合播放10S以内需频繁播放的短音频（如音效）</string>
     <string name="help_play_music">适合播放较长且非频繁播放的音频（如音乐）</string>
-    <string name="format_play_sound_desc">播放音效%s，音量%s</string>
+    <string name="format_play_sound_desc">播放音效%1$s，音量%2$s</string>
     <string name="format_play_music_desc">播放音乐%s</string>
     <string name="app_ops_actions">权限控制</string>
     <string name="appops_mode">授权模式</string>
-    <string name="format_set_appops_for_app">为%s设置权限：%s</string>
+    <string name="format_set_appops_for_app">为%1$s设置权限：%2$s</string>
     <string name="tip_app_ops_mode">授权模式"忽略"：相当于模式"允许"，但是应用程序会取得空的数据或者执行空的操作。</string>
     <string name="op_alert_window">允许悬浮窗权限</string>
     <string name="op_camera">允许使用照相机</string>
@@ -178,7 +178,7 @@
     <string name="post_notification">弹出状态栏通知</string>
     <string name="clear_all_notifications">移除本应用发送的所有状态栏通知</string>
     <string name="notification_title">通知标题</string>
-    <string name="format_notification">标题：%s，内容：%s</string>
+    <string name="format_notification">标题：%1$s，内容：%2$s</string>
     <string name="notification_criteria">通知内容</string>
     <string name="connection_criteria">连接状态</string>
     <string name="top_app_matches">当前所处的应用程序是</string>
@@ -265,7 +265,7 @@
     <string name="time_range_start">起始时间</string>
     <string name="time_range_end">结束时间</string>
     <string name="random_time_result">随机出的时间</string>
-    <string name="format_randomized_time_range">当前时间为%s，随机后的时间范围是%s~%s</string>
+    <string name="format_randomized_time_range">当前时间为%1$s，随机后的时间范围是%2$s~%3$s</string>
     <string name="get_ui_object_by_indexes">获取指定索引的控件</string>
     <string name="click_ui_object_with_indexes">点击指定索引的控件</string>
     <string name="ui_object_indexes">控件索引</string>

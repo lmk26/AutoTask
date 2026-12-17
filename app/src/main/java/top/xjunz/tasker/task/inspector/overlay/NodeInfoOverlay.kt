@@ -44,13 +44,13 @@ class NodeInfoOverlay(inspector: FloatingInspector) :
     private val adapter: RecyclerView.Adapter<*> by lazy {
         inlineAdapter(allApplets, ItemNodeInfoBinding::class.java, {
             binding.root.setNoDoubleClickListener {
-                val option = allApplets[adapterPosition]
+                val option = allApplets[bindingAdapterPosition]
                 if (uncheckedApplets.contains(option)) {
                     uncheckedApplets.remove(option)
                 } else {
                     uncheckedApplets.add(option)
                 }
-                adapter.notifyItemChanged(adapterPosition, true)
+                adapter.notifyItemChanged(bindingAdapterPosition, true)
             }
         }) { b, _, applet ->
             val option = AppletOptionFactory.requireOption(applet)

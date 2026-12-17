@@ -100,7 +100,7 @@ class TaskFlowAdapter(fragment: FlowEditorDialog) :
             )
             binding.root.setOnLongClickListener { true }
             binding.root.setNoDoubleClickListener { view ->
-                val applet = currentList[adapterPosition]
+                val applet = currentList[bindingAdapterPosition]
                 TraceFileLog.log(
                     "TaskFlowAdapter: root click applet=${applet::class.java.simpleName} " +
                         "selectingRef=${viewModel.isSelectingReferent} multi=${viewModel.isInMultiSelectionMode} " +
@@ -110,7 +110,7 @@ class TaskFlowAdapter(fragment: FlowEditorDialog) :
                 if (viewModel.isInMultiSelectionMode) {
                     viewModel.toggleMultiSelection(applet)
                 } else {
-                    viewModel.singleSelect(adapterPosition)
+                    viewModel.singleSelect(bindingAdapterPosition)
                     val popup = menuHelper.createStandaloneMenu(view, applet)
                     TraceFileLog.log("TaskFlowAdapter: menu created, showing")
                     popup.setOnDismissListener {
@@ -120,15 +120,15 @@ class TaskFlowAdapter(fragment: FlowEditorDialog) :
                 }
             }
             binding.ibAction.setNoDoubleClickListener {
-                val applet = currentList[adapterPosition]
+                val applet = currentList[bindingAdapterPosition]
                 when (it.tag as? Int) {
                     FlowItemViewBinder.ACTION_COLLAPSE -> {
                         viewModel.toggleCollapse(applet)
-                        notifyItemChanged(adapterPosition)
+                        notifyItemChanged(bindingAdapterPosition)
                     }
                     FlowItemViewBinder.ACTION_INVERT -> {
                         applet.toggleInversion()
-                        notifyItemChanged(adapterPosition)
+                        notifyItemChanged(bindingAdapterPosition)
                     }
                     FlowItemViewBinder.ACTION_EDIT -> {
                         menuHelper.triggerMenuItem(it, applet, R.id.item_edit)

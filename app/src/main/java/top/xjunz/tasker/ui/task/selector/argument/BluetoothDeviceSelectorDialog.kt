@@ -117,7 +117,7 @@ class BluetoothDeviceSelectorDialog :
     private val adapter: Adapter<*> by lazy {
         inlineAdapter(viewModel.items(), ItemEnumSelectorBinding::class.java, {
             itemView.setNoDoubleClickListener {
-                val position = adapterPosition
+                val position = bindingAdapterPosition
                 if (position == androidx.recyclerview.widget.RecyclerView.NO_POSITION) {
                     return@setNoDoubleClickListener
                 }

@@ -58,7 +58,7 @@ object Feedbacks {
                 sb.appendLine("===== App process trace.log =====")
                 sb.append(mainLog.readText())
             }
-            runCatching {
+            try {
                 remoteAutomatorService
                     ?.getPrivilegedTraceLog()?.let {
                         if (it.isNotEmpty()) {
@@ -66,7 +66,7 @@ object Feedbacks {
                             sb.append(it.toString(Charsets.UTF_8))
                         }
                     }
-            }
+            } catch (_: Throwable) {}
             val dir = java.io.File(app.cacheDir, "share")
             dir.mkdirs()
             val export = java.io.File(dir, "log_export.txt")

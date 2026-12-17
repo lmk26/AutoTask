@@ -277,7 +277,7 @@ object TraceFileLog {
     private fun writeLine(line: String) {
         val bytes = line.toByteArray()
         forwarder?.let { fwd ->
-            runCatching { fwd(line.trimEnd('\n')) }
+            try { fwd(line.trimEnd('\n')) } catch (_: Throwable) {}
             return
         }
         val needPrune = synchronized(writeLock) {
@@ -386,7 +386,7 @@ object TraceFileLog {
                 }
             } catch (t: Throwable) {
                 Log.e(TAG, "prune write failed: ${t.message}")
-                runCatching { tmp.delete() }
+                try { tmp.delete() } catch (_: Throwable) {}
             }
             bytesSincePrune = 0
             Log.println(
@@ -433,7 +433,7 @@ object TraceFileLog {
     }
 
     private fun closeAppenderLocked() {
-        runCatching { appender?.close() }
+        try { appender?.close() } catch (_: Throwable) {}
         appender = null
     }
 }

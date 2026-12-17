@@ -459,16 +459,16 @@ class AiGenerateSheet : BaseBottomSheetDialog<SheetAiGenerateBinding>() {
         // Snapshot before the rewrite so a bad AI result is reversible. This
         // is the moment the user's own version is about to be replaced.
         if (Preferences.taskBackupPolicy != top.xjunz.tasker.task.storage.BackupPolicy.NEVER) {
-            runCatching {
+            try {
                 top.xjunz.tasker.task.storage.TaskBackupStore.backup(
                     task, top.xjunz.tasker.task.storage.BackupPolicy.label(
                         top.xjunz.tasker.task.storage.BackupPolicy.AI_ONLY
                     )
                 )
-            }
+            } catch (_: Throwable) {}
         }
         if (binding.swKeepRecord.isChecked) {
-            runCatching {
+            try {
                 AiConversationStore.add(
                     AiConversationStore.Entry(
                         id = java.util.UUID.randomUUID().toString(),
@@ -480,7 +480,7 @@ class AiGenerateSheet : BaseBottomSheetDialog<SheetAiGenerateBinding>() {
                         toolLog = state.toolLog.toList()
                     )
                 )
-            }
+            } catch (_: Throwable) {}
         }
         onApply?.invoke(title, desc)
         toast(R.string.ai_apply_success)

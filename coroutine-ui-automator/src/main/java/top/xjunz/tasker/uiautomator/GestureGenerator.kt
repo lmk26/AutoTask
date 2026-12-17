@@ -254,7 +254,7 @@ object GestureGenerator {
                     StrokeDescription(path, 0, segment.duration)
                 }
             } else {
-                previous!!.continueStroke(path, 0, segment.duration, hasNext)
+                previous.continueStroke(path, 0, segment.duration, hasNext)
             }
             strokes.add(stroke)
             previous = stroke

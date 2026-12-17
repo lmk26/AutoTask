@@ -61,9 +61,9 @@ object ActivityManagerBridge {
      */
     fun movePackageToFront(pkgName: String): Boolean {
         val component = PackageManagerBridge.getLaunchIntentFor(pkgName)?.component ?: return false
-        runCatching {
+        try {
             startComponent(component, reorderToFront = true)
-        }
+        } catch (_: Throwable) {}
         return true
     }
 
@@ -80,7 +80,7 @@ object ActivityManagerBridge {
                 AutoCloseInputStream(out[1]).bufferedReader().use { it.readText() }
             } finally {
                 out.forEach { descriptor ->
-                    runCatching { descriptor.close() }
+                    try { descriptor.close() } catch (_: Throwable) {}
                 }
             }
         }.getOrDefault("")

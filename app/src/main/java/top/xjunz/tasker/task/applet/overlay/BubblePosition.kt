@@ -55,10 +55,10 @@ object BubblePosition {
                 }
             }
             val real = Point()
-            runCatching {
+            try {
                 @Suppress("DEPRECATION")
                 wm.defaultDisplay.getRealSize(real)
-            }
+            } catch (_: Throwable) {}
             if (real.x > 0 && real.y > 0) return real
         }
         val dm = context.resources.displayMetrics

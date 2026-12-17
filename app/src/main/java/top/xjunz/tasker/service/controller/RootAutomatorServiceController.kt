@@ -160,7 +160,7 @@ object RootAutomatorServiceController : ServiceController<ShizukuAutomatorServic
                 // 关闭已缓存的非 Root Shell，避免授权后重试仍读取旧缓存
                 Shell.getCachedShell()?.let { cached ->
                     if (!cached.isRoot) {
-                        runCatching { cached.close() }
+                        try { cached.close() } catch (_: Throwable) {}
                     }
                 }
                 val isRoot = runCatching { Shell.getShell().isRoot }.getOrDefault(false)
@@ -235,30 +235,30 @@ object RootAutomatorServiceController : ServiceController<ShizukuAutomatorServic
         val remote = remoteService
         remoteService = null
         service = null
-        runCatching {
+        try {
             remote?.asBinder()?.unlinkToDeath(deathRecipient, 0)
-        }
-        runCatching {
+        } catch (_: Throwable) {}
+        try {
             remote?.destroy()
-        }
+        } catch (_: Throwable) {}
         launch(Dispatchers.Main) {
             if (isBound) {
-                runCatching { RootService.unbind(rootServiceConnection) }
+                try { RootService.unbind(rootServiceConnection) } catch (_: Throwable) {}
                 isBound = false
             }
-            runCatching { RootService.stop(daemonIntent) }
+            try { RootService.stop(daemonIntent) } catch (_: Throwable) {}
             listener?.onServiceDisconnected()
         }
     }
 
     override fun unbindService() {
         removeStateListener()
-        runCatching {
+        try {
             remoteService?.asBinder()?.unlinkToDeath(deathRecipient, 0)
-        }
+        } catch (_: Throwable) {}
         if (isBound) {
             launch(Dispatchers.Main) {
-                runCatching { RootService.unbind(rootServiceConnection) }
+                try { RootService.unbind(rootServiceConnection) } catch (_: Throwable) {}
                 isBound = false
             }
         }

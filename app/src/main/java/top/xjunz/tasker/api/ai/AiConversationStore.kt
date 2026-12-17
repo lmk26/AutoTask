@@ -64,23 +64,23 @@ object AiConversationStore {
         all().firstOrNull { it.taskTitle == taskTitle }
 
     fun add(entry: Entry) {
-        runCatching {
+        try {
             val current = all().toMutableList()
             current.add(0, entry)
             val trimmed = current.take(MAX_ENTRIES)
             file().writeText(json.encodeToString(trimmed))
-        }
+        } catch (_: Throwable) {}
     }
 
     fun remove(id: String) {
-        runCatching {
+        try {
             val kept = all().filterNot { it.id == id }
             file().writeText(json.encodeToString(kept))
-        }
+        } catch (_: Throwable) {}
     }
 
     fun clear() {
-        runCatching { file().delete() }
+        try { file().delete() } catch (_: Throwable) {}
     }
 
     fun isEmpty(): Boolean = all().isEmpty()

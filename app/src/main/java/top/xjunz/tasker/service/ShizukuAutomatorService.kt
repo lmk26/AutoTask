@@ -15,7 +15,6 @@ import android.os.*
 import android.system.Os
 import android.view.accessibility.AccessibilityEvent
 import androidx.annotation.Keep
-import androidx.core.os.bundleOf
 import top.xjunz.shared.ktx.casted
 import top.xjunz.shared.trace.TraceFileLog
 import top.xjunz.shared.trace.logcat
@@ -116,7 +115,7 @@ class ShizukuAutomatorService : IRemoteAutomatorService.Stub, AutomatorService {
         // binder instead; it writes trace.log on our behalf. The sink is
         // installed later via registerLogSink() once the connection is up.
         TraceFileLog.forwarder = { message ->
-            runCatching { remoteLogSink?.log(message) }
+            try { remoteLogSink?.log(message) } catch (_: Throwable) {}
         }
         logcat("Hello from the remote service! My uid is ${Os.getuid()} and my pid is ${Os.getpid()}")
         // Emit the startup line via logcat only: at this point the app
@@ -131,13 +130,13 @@ class ShizukuAutomatorService : IRemoteAutomatorService.Stub, AutomatorService {
         // privileged process can outlive an APK update (destroy() only fires on
         // a rebind), so "which build is this process" is a real question, not a
         // formality.
-        runCatching {
+        try {
             logcat(
                 "Privileged service started uid=${Os.getuid()} pid=${Os.getpid()} " +
                     "version=${BuildConfig.VERSION_NAME}(${BuildConfig.VERSION_CODE}) " +
                     "sdk=${Build.VERSION.SDK_INT}"
             )
-        }
+        } catch (_: Throwable) {}
         handlerThread.isDaemon = false
         handlerThread.start()
         instance = WeakReference(this)
@@ -428,12 +427,12 @@ class ShizukuAutomatorService : IRemoteAutomatorService.Stub, AutomatorService {
                     callback.send(0, null)
                 } catch (t: Throwable) {
                     t.logcatStackTrace()
-                    callback.send(-1, bundleOf(KEY_CONNECTION_ERROR to t.stackTraceToString()))
+                    callback.send(-1, Bundle().apply { putString(KEY_CONNECTION_ERROR, t.stackTraceToString()) })
                 }
             }
         } catch (t: Throwable) {
             t.logcatStackTrace()
-            callback.send(-1, bundleOf(KEY_CONNECTION_ERROR to t.stackTraceToString()))
+            callback.send(-1, Bundle().apply { putString(KEY_CONNECTION_ERROR, t.stackTraceToString()) })
         }
     }
 

@@ -38,9 +38,9 @@ class MediaAction(private val mode: Int) : ArgumentAction() {
 
         @Synchronized
         fun stopAll() {
-            activePlayers.forEach { runCatching { it.stop() } }
+            activePlayers.forEach { try { it.stop() } catch (_: Throwable) {} }
             activePlayers.clear()
-            activeRingtones.forEach { runCatching { it.stop() } }
+            activeRingtones.forEach { try { it.stop() } catch (_: Throwable) {} }
             activeRingtones.clear()
         }
     }

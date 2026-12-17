@@ -65,7 +65,7 @@ class ImportProgressDialog(private val context: Context, private val title: Stri
     }
 
     fun dismiss() {
-        runCatching { dialog?.dismiss() }
+        try { dialog?.dismiss() } catch (_: Throwable) {}
         dialog = null
     }
 }

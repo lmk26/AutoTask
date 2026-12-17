@@ -120,7 +120,7 @@ class SwitchToPreviousAppAction : Action() {
             currentService.uiAutomatorBridge.uiAutomation.rootInActiveWindow
                 ?.packageName?.toString()?.takeIf { it.isNotEmpty() }
         }.getOrNull() ?: runCatching {
-            currentService.getCurrentComponentInfo().packageName?.takeIf { it.isNotEmpty() }
+            currentService.getCurrentComponentInfo().packageName.takeIf { it.isNotEmpty() }
         }.getOrNull()
     }
 

@@ -44,29 +44,29 @@ class AppletCandidatesAdapter(
         ViewHolder(binding.root) {
         init {
             binding.root.setNoDoubleClickListener {
-                val applet = currentList[adapterPosition]
-                TraceFileLog.log("AppletCandidates: root click applet=${applet::class.java.simpleName} idx=$adapterPosition")
+                val applet = currentList[bindingAdapterPosition]
+                TraceFileLog.log("AppletCandidates: root click applet=${applet::class.java.simpleName} idx=$bindingAdapterPosition")
                 if (applet is Flow) {
                     if (applet.isInvertible) {
                         viewModel.toggleCollapse(applet)
-                        notifyItemChanged(adapterPosition, true)
+                        notifyItemChanged(bindingAdapterPosition, true)
                     }
                 } else {
                     onClickListener.onClick(applet) {
                         TraceFileLog.log("AppletCandidates: onClick completed")
-                        notifyItemChanged(adapterPosition, true)
+                        notifyItemChanged(bindingAdapterPosition, true)
                     }
                 }
             }
             binding.ibAction.setNoDoubleClickListener {
-                val applet = currentList[adapterPosition]
+                val applet = currentList[bindingAdapterPosition]
                 if (applet is Flow) {
                     viewModel.toggleCollapse(applet)
-                    notifyItemChanged(adapterPosition, true)
+                    notifyItemChanged(bindingAdapterPosition, true)
                     viewModel.notifyFlowChanged()
                 } else {
                     applet.toggleInversion()
-                    notifyItemChanged(adapterPosition, true)
+                    notifyItemChanged(bindingAdapterPosition, true)
                 }
             }
             binding.tvTitle.setNoDoubleClickListener {

@@ -28,7 +28,7 @@ val Applet.controlFlow: ControlFlow?
         while (controlFlow != null && controlFlow !is ControlFlow) {
             controlFlow = controlFlow.parent
         }
-        return controlFlow as? ControlFlow
+        return controlFlow
     }
 
 val Applet.previous: Applet? get() = parent?.getOrNull(index - 1)

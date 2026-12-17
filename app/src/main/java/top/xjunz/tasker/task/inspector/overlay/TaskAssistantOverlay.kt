@@ -50,10 +50,10 @@ class TaskAssistantOverlay(inspector: FloatingInspector) :
     private val adapter by lazy {
         inlineAdapter(tasks, ItemTaskAssistantBinding::class.java, {
             binding.ibRun.setNoDoubleClickListener {
-                val task = tasks[adapterPosition]
+                val task = tasks[bindingAdapterPosition]
                 if (task !== vm.currentRunningOneshotTask) {
                     vm.isCollapsed.value = true
-                    vm.requestLaunchOneshotTask.value = tasks[adapterPosition]
+                    vm.requestLaunchOneshotTask.value = tasks[bindingAdapterPosition]
                 } else {
                     currentService.stopOneshotTask(task)
                 }

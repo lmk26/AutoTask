@@ -177,7 +177,7 @@ class ManualTriggerBubbleOverlay(
                 width = sizePx - 16
                 height = sizePx - 16
             }
-            b.tvLabel.setTextSize((bubbleSize * 0.4f).toFloat())
+            b.tvLabel.setTextSize(bubbleSize * 0.4f)
 
             // Custom touch handling on tvLabel
             b.tvLabel.setOnTouchListener { _, event ->
@@ -221,9 +221,9 @@ class ManualTriggerBubbleOverlay(
                             lp.y = BubblePosition.clampPx(lp.y + deltaY.toInt(), metrics.maxY)
                             savedX = lp.x
                             savedY = lp.y
-                            runCatching {
+                            try {
                                 windowManager.updateViewLayout(b.root, lp)
-                            }
+                            } catch (_: Throwable) {}
                         }
                         true
                     }
@@ -309,11 +309,11 @@ class ManualTriggerBubbleOverlay(
             bubbleIndex = newBubbleIndex
             // Re-resolve against the current screen instead of trusting the previous px.
             applyRatioPosition()
-            runCatching {
+            try {
                 if (rootView != null && rootView!!.isAttachedToWindow) {
                     windowManager.updateViewLayout(rootView!!, layoutParams)
                 }
-            }
+            } catch (_: Throwable) {}
         }
     }
 
@@ -326,11 +326,11 @@ class ManualTriggerBubbleOverlay(
         handler.post {
             if (destroyed) return@post
             applyRatioPosition()
-            runCatching {
+            try {
                 if (rootView != null && rootView!!.isAttachedToWindow) {
                     windowManager.updateViewLayout(rootView!!, layoutParams)
                 }
-            }
+            } catch (_: Throwable) {}
         }
     }
 
@@ -343,11 +343,11 @@ class ManualTriggerBubbleOverlay(
             layoutParams.y = BubblePosition.clampPx(y, metrics.maxY)
             savedX = layoutParams.x
             savedY = layoutParams.y
-            runCatching {
+            try {
                 if (rootView != null && rootView!!.isAttachedToWindow) {
                     windowManager.updateViewLayout(rootView!!, layoutParams)
                 }
-            }
+            } catch (_: Throwable) {}
         }
     }
 
@@ -355,11 +355,11 @@ class ManualTriggerBubbleOverlay(
         handler.post {
             if (destroyed) return@post
             val view = rootView ?: return@post
-            runCatching {
+            try {
                 if (view.isAttachedToWindow) {
                     windowManager.removeView(view)
                 }
-            }
+            } catch (_: Throwable) {}
             rootView = null
             binding = null
         }
@@ -370,7 +370,7 @@ class ManualTriggerBubbleOverlay(
         handler.removeCallbacksAndMessages(null)
         val view = rootView
         if (view != null && view.isAttachedToWindow) {
-            runCatching { windowManager.removeView(view) }
+            try { windowManager.removeView(view) } catch (_: Throwable) {}
         }
         rootView = null
         binding = null

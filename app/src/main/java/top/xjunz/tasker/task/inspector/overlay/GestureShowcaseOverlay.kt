@@ -46,7 +46,7 @@ class GestureShowcaseOverlay(inspector: FloatingInspector) :
         inlineAdapter(
             events, ItemGestureBinding::class.java, {
                 binding.root.setNoDoubleClickListener {
-                    currentEdition = events[adapterPosition]
+                    currentEdition = events[bindingAdapterPosition]
                     this@GestureShowcaseOverlay.binding.apply {
                         touchBlocker.isVisible = true
                         container.blockTouch()
@@ -64,7 +64,7 @@ class GestureShowcaseOverlay(inspector: FloatingInspector) :
                         return@setNoDoubleClickListener
                     }
                     this@GestureShowcaseOverlay.binding.container.beginAutoTransition()
-                    val pos = adapterPosition
+                    val pos = bindingAdapterPosition
                     val removed = events.removeAt(pos)
                     adapter.notifyItemRemoved(pos)
                     Snackbar.make(
@@ -82,7 +82,7 @@ class GestureShowcaseOverlay(inspector: FloatingInspector) :
                 }
                 binding.btnPlayback.setNoDoubleClickListener {
                     vm.showGestures.value = false
-                    val event = events[adapterPosition]
+                    val event = events[bindingAdapterPosition]
                     // Stage 3: a multi-touch event must be replayed as the multi-touch gesture it
                     // is. Round-tripping it through `getGesture()` (the primary pointer) and then
                     // re-wrapping would silently turn it into a single-finger gesture.

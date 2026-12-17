@@ -17,7 +17,7 @@ class PackageReplacedReceiver : BroadcastReceiver() {
         if (!RootAutomatorServiceController.wasRunningBeforeStop) return
         val pendingResult = goAsync()
         RootAutomatorServiceController.bindServiceOnBoot {
-            runCatching { pendingResult.finish() }
+            try { pendingResult.finish() } catch (_: Throwable) {}
         }
     }
 }

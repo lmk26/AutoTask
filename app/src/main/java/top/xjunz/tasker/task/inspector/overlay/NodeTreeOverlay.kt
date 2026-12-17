@@ -38,7 +38,7 @@ class NodeTreeOverlay(inspector: FloatingInspector) :
         inlineAdapter(nodeBreadCrumbs, ItemBreadCrumbsBinding::class.java, {
             binding.cvBreadCrumb.setNoDoubleClickListener {
                 if (nodeBreadCrumbs.isNotEmpty())
-                    vm.currentNodeTree.setValueIfDistinct(nodeBreadCrumbs[adapterPosition].children[0])
+                    vm.currentNodeTree.setValueIfDistinct(nodeBreadCrumbs[bindingAdapterPosition].children[0])
             }
         }) { b, p, n ->
             b.cvBreadCrumb.text = n.shortClassName
@@ -51,12 +51,12 @@ class NodeTreeOverlay(inspector: FloatingInspector) :
     private val nodeAdapter by lazy {
         inlineAdapter(childrenNodes, ItemNodeTreeBinding::class.java, {
             binding.root.setNoDoubleClickListener {
-                vm.highlightNode.value = childrenNodes[adapterPosition]
+                vm.highlightNode.value = childrenNodes[bindingAdapterPosition]
                 vm.showNodeTree.value = false
                 vm.makeToast(R.string.navigated_to_selected_node)
             }
             binding.btnMore.setNoDoubleClickListener {
-                vm.currentNodeTree.value = childrenNodes[adapterPosition].children[0]
+                vm.currentNodeTree.value = childrenNodes[bindingAdapterPosition].children[0]
             }
         }) { b, p, n ->
             b.tvOrdinal.text = (p + 1).toString()

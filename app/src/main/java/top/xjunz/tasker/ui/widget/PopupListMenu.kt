@@ -41,7 +41,7 @@ class PopupListMenu @JvmOverloads constructor(
 
         init {
             binding.content.setNoDoubleClickListener {
-                if (onMenuItemClickListener?.onMenuItemClick(menu[adapterPosition]) == true) {
+                if (onMenuItemClickListener?.onMenuItemClick(menu[bindingAdapterPosition]) == true) {
                     menu.close()
                 }
             }

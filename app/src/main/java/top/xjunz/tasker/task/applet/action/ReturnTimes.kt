@@ -26,7 +26,7 @@ class ReturnTimes : ArgumentAction() {
             while (current != null && current !is Loop) {
                 current = current.parent
             }
-            loop = current as? Loop
+            loop = current
         }
         loop?.shouldBreak = true
         return AppletResult.EMPTY_SUCCESS

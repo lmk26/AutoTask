@@ -434,18 +434,18 @@ object ShellCommandRunner {
      * is still alive after the grace period it is killed outright.
      */
     private fun kill(process: Process) {
-        runCatching { process.destroy() }
+        try { process.destroy() } catch (_: Throwable) {}
         // destroyForcibly() exists since Java 8 / API 26; on older devices this fails and the
         // SIGTERM above is all we get — the wrapper's trap has already killed the command.
-        runCatching { process.destroyForcibly() }
+        try { process.destroyForcibly() } catch (_: Throwable) {}
     }
 
     private fun closeQuietly(stream: OutputStream) {
-        runCatching { stream.close() }
+        try { stream.close() } catch (_: Throwable) {}
     }
 
     private fun closeQuietly(stream: InputStream) {
-        runCatching { stream.close() }
+        try { stream.close() } catch (_: Throwable) {}
     }
 
     /**

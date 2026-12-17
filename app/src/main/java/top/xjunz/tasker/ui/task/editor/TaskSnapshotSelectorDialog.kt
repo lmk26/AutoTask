@@ -33,7 +33,7 @@ class TaskSnapshotSelectorDialog : BaseBottomSheetDialog<DialogSnapshotSelectorB
     private val adapter by lazy {
         inlineAdapter(gvm.allSnapshots.require(), ItemTaskSnapshotBinding::class.java, {
             binding.root.setNoDoubleClickListener {
-                gvm.currentSnapshotIndex.value = adapterPosition
+                gvm.currentSnapshotIndex.value = bindingAdapterPosition
                 dismiss()
             }
         }) { binding, index, snapshot ->

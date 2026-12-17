@@ -81,7 +81,7 @@ class TaskListDialog : BaseBottomSheetDialog<DialogTaskListBinding>() {
         inlineAdapter(viewModel.taskList.require(), ItemTaskListBinding::class.java, {
             binding.btnAdd.setNoDoubleClickListener {
                 parentViewModel.requestAddNewTasks.value = listOf(
-                    viewModel.taskList.require()[adapterPosition].clone(AppletOptionFactory)
+                    viewModel.taskList.require()[bindingAdapterPosition].clone(AppletOptionFactory)
                 )
             }
         }) { binding, _, task ->

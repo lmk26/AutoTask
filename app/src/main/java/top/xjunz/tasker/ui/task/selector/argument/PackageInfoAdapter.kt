@@ -37,7 +37,7 @@ class PackageInfoAdapter(
         init {
             binding.ivMore.isVisible = viewModel.mode != ComponentSelectorDialog.MODE_PACKAGE
             binding.root.setNoDoubleClickListener {
-                host.onPackageItemClicked(data[adapterPosition], binding)
+                host.onPackageItemClicked(data[bindingAdapterPosition], binding)
             }
         }
     }

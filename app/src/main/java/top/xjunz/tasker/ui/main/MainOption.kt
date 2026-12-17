@@ -114,7 +114,7 @@ sealed class MainOption(
         desc = {
             app.getString(
                 R.string.shell_command_timeout_desc,
-                (Preferences.shellCommandTimeoutMillis / 1000).toInt()
+                Preferences.shellCommandTimeoutMillis / 1000
             )
         },
         longDesc = R.string.tip_shell_command_timeout

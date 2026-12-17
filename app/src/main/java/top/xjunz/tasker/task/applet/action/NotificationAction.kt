@@ -54,7 +54,7 @@ class NotificationAction(private val action: Int) : ArgumentAction() {
     private fun reportMissingPermission() {
         val msg = missingPermissionMessage()
         logcat("NotificationAction: $msg")
-        runCatching { currentService.overlayToastBridge.showOverlayToast(msg) }
+        try { currentService.overlayToastBridge.showOverlayToast(msg) } catch (_: Throwable) {}
     }
 
     override suspend fun doAction(args: Array<Any?>, runtime: TaskRuntime): AppletResult {

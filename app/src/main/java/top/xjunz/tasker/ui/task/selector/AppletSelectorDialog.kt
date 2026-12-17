@@ -67,7 +67,7 @@ class AppletSelectorDialog : BaseDialogFragment<DialogAppletSelectorBinding>() {
         inlineAdapter(
             viewModel.registryOptions, ItemAppletFactoryBinding::class.java, {
                 itemView.setNoDoubleClickListener {
-                    viewModel.selectFlowRegistry(adapterPosition)
+                    viewModel.selectFlowRegistry(bindingAdapterPosition)
                 }
             }) { binding, index, data ->
             binding.tvLabel.text = data.rawTitle
@@ -86,7 +86,7 @@ class AppletSelectorDialog : BaseDialogFragment<DialogAppletSelectorBinding>() {
     private val rightAdapter: RecyclerView.Adapter<*> by lazy {
         inlineAdapter(viewModel.options, ItemAppletOptionBinding::class.java, {
             itemView.setNoDoubleClickListener {
-                val position = adapterPosition
+                val position = bindingAdapterPosition
                 val option = viewModel.options[position]
                 if (!isPremium && option.isPremiumOnly) {
                     showPurchaseDialog(R.string.tip_premium_only_applet)
@@ -95,8 +95,8 @@ class AppletSelectorDialog : BaseDialogFragment<DialogAppletSelectorBinding>() {
                 }
             }
             binding.ibInvert.setNoDoubleClickListener {
-                viewModel.options[adapterPosition].toggleInversion()
-                rightAdapter.notifyItemChanged(adapterPosition, true)
+                viewModel.options[bindingAdapterPosition].toggleInversion()
+                rightAdapter.notifyItemChanged(bindingAdapterPosition, true)
             }
         }) { binding, position, option ->
             var title = option.loadUnspannedTitle(null)

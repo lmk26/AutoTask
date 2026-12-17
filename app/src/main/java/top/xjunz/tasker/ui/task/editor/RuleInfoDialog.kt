@@ -65,21 +65,21 @@ class RuleInfoDialog : BaseDialogFragment<DialogRuleInfoBinding>() {
         if (option.minApiLevel != -1) {
             addInfoRow(
                 container, R.string.min_api_level,
-                R.string.format_min_api_level.format(option.minApiLevel).toString()
+                R.string.format_min_api_level.format(option.minApiLevel)
             )
         }
     }
 
     private fun describeArg(arg: ArgumentDescriptor): String {
         return when {
-            arg.isReferenceOnly -> R.string.reference.str.toString()
-            arg.isValueOnly -> R.string.value.str.toString()
-            else -> R.string.value_or_reference.str.toString()
+            arg.isReferenceOnly -> R.string.reference.str
+            arg.isValueOnly -> R.string.value.str
+            else -> R.string.value_or_reference.str
         }
     }
 
     private fun textOf(value: Boolean): String {
-        return (if (value) R.string.yes else R.string.no).str.toString()
+        return (if (value) R.string.yes else R.string.no).str
     }
 
     private fun addSection(container: LinearLayout, title: Int) {

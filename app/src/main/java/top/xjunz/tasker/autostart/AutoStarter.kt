@@ -37,7 +37,7 @@ class AutoStarter : BroadcastReceiver() {
                     // 使用 goAsync 保活广播进程，直到 Root 守护进程绑定完成或超时
                     val pendingResult = goAsync()
                     RootAutomatorServiceController.bindServiceOnBoot {
-                        runCatching { pendingResult.finish() }
+                        try { pendingResult.finish() } catch (_: Throwable) {}
                     }
                 }
                 OperatingMode.Privilege -> Shizuku.addBinderReceivedListenerSticky(

@@ -118,8 +118,8 @@ open class FlowItemTouchHelperCallback(
         recyclerView: RecyclerView,
         viewHolder: RecyclerView.ViewHolder
     ): Int {
-        if (viewHolder.adapterPosition == RecyclerView.NO_POSITION) return 0
-        val applet = currentList[viewHolder.adapterPosition]
+        if (viewHolder.bindingAdapterPosition == RecyclerView.NO_POSITION) return 0
+        val applet = currentList[viewHolder.bindingAdapterPosition]
         if (applet.requiredIndex != -1) {
             return makeFlag(ACTION_STATE_DRAG, DOWN or UP) or makeFlag(ACTION_STATE_SWIPE, 0)
         }
@@ -130,8 +130,8 @@ open class FlowItemTouchHelperCallback(
         super.onSelectedChanged(viewHolder, actionState)
         if (viewHolder == null) return
         if (actionState != ACTION_STATE_DRAG) return
-        if (viewHolder.adapterPosition == RecyclerView.NO_POSITION) return
-        val applet = currentList[viewHolder.adapterPosition]
+        if (viewHolder.bindingAdapterPosition == RecyclerView.NO_POSITION) return
+        val applet = currentList[viewHolder.bindingAdapterPosition]
         viewModel.onAppletLongClicked.value = applet
     }
 
@@ -145,7 +145,7 @@ open class FlowItemTouchHelperCallback(
         isCurrentlyActive: Boolean
     ) {
         super.onChildDraw(c, recyclerView, viewHolder, dX, dY, actionState, isCurrentlyActive)
-        val position = viewHolder.adapterPosition
+        val position = viewHolder.bindingAdapterPosition
         if (position == RecyclerView.NO_POSITION) return
         if (actionState == ACTION_STATE_DRAG) {
             if (dY != 0F || dX != 0F) {
@@ -165,7 +165,7 @@ open class FlowItemTouchHelperCallback(
                 if (i == position) continue
                 val vh = recyclerView.findViewHolderForAdapterPosition(i)
                 if (vh != null) {
-                    val next = currentList[vh.adapterPosition]
+                    val next = currentList[vh.bindingAdapterPosition]
                     if (origin.requiredIndex == -1 && next.requiredIndex == -1
                         && shouldBeInvolvedInSwipe(next, origin)
                     ) {
@@ -183,9 +183,9 @@ open class FlowItemTouchHelperCallback(
         viewHolder: RecyclerView.ViewHolder,
         target: RecyclerView.ViewHolder
     ): Boolean {
-        val from = viewHolder.adapterPosition
+        val from = viewHolder.bindingAdapterPosition
         val fromApplet = currentList[from]
-        val to = target.adapterPosition
+        val to = target.bindingAdapterPosition
         val toApplet = currentList[to]
         Collections.swap(fromApplet.requireParent(), fromApplet.index, toApplet.index)
         hasSwapped = true
@@ -206,18 +206,18 @@ open class FlowItemTouchHelperCallback(
     override fun clearView(recyclerView: RecyclerView, viewHolder: RecyclerView.ViewHolder) {
         super.clearView(recyclerView, viewHolder)
         try {
-            val adapterPosition = viewHolder.adapterPosition
+            val bindingAdapterPosition = viewHolder.bindingAdapterPosition
             if (hasDragged != null)
-                onMoveEnded(hasDragged!!, adapterPosition)
-            if (adapterPosition == RecyclerView.NO_POSITION) return
+                onMoveEnded(hasDragged!!, bindingAdapterPosition)
+            if (bindingAdapterPosition == RecyclerView.NO_POSITION) return
             if (recyclerView.isComputingLayout) return
             if (hasSwapped) {
                 // Update indexes
-                val target = currentList[adapterPosition]
+                val target = currentList[bindingAdapterPosition]
                 if (target !is Flow || target.isContainer) {
                     val parent = target.requireParent()
                     adapter.notifyItemRangeChanged(
-                        adapterPosition - target.index, parent.size, true
+                        bindingAdapterPosition - target.index, parent.size, true
                     )
                 }
                 // Update relation text
@@ -236,7 +236,7 @@ open class FlowItemTouchHelperCallback(
     private val Applet.scope: Flow?
         get() {
             var p = parent
-            while (p != null && (p !is ScopeFlow<*> || p !is Do || p !is If)) {
+            while (p != null) {
                 p = p.parent
             }
             return p
@@ -247,9 +247,9 @@ open class FlowItemTouchHelperCallback(
         current: RecyclerView.ViewHolder,
         target: RecyclerView.ViewHolder
     ): Boolean {
-        val from = current.adapterPosition
+        val from = current.bindingAdapterPosition
         if (from == RecyclerView.NO_POSITION) return false
-        val to = target.adapterPosition
+        val to = target.bindingAdapterPosition
         if (to == RecyclerView.NO_POSITION) return false
         val fromApplet = currentList[from]
         val toApplet = currentList[to]
@@ -263,11 +263,11 @@ open class FlowItemTouchHelperCallback(
         while (p != null && p !is CoordinatorLayout) {
             p = p.parent as? View
         }
-        return p!! as CoordinatorLayout
+        return p!!
     }
 
     override fun onSwiped(viewHolder: RecyclerView.ViewHolder, direction: Int) {
-        val pos = viewHolder.adapterPosition
+        val pos = viewHolder.bindingAdapterPosition
         val from = currentList[pos]
         val parent = from.requireParent()
         val removed = doRemove(parent, from)

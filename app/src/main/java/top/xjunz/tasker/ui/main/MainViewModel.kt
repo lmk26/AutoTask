@@ -282,7 +282,7 @@ class MainViewModel : ViewModel(), ServiceController.ServiceStateListener {
         updateDownloadJob = null
         downloadingUpdate.setValueIfObserved(false)
         viewModelScope.launch(Dispatchers.IO) {
-            runCatching { File(app.cacheDir, "update/AutoTask-update.apk").delete() }
+            try { File(app.cacheDir, "update/AutoTask-update.apk").delete() } catch (_: Throwable) {}
         }
     }
 

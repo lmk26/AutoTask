@@ -442,7 +442,7 @@ class ArgumentsEditorDialog : BaseDialogFragment<DialogArgumentsEditorBinding>()
                 ).setAllowEmptyInput()
                     .setHint(R.string.tip_optional.str)
                     .init(title, value?.toString()) init@{
-                        val text = it?.trim()
+                        val text = it.trim()
                         if (text.isNullOrEmpty()) {
                             updateValue(null)
                         } else {
@@ -688,7 +688,7 @@ class ArgumentsEditorDialog : BaseDialogFragment<DialogArgumentsEditorBinding>()
     private val adapter by lazy {
         inlineAdapter(option.arguments, ItemArgumentEditorBinding::class.java, {
             binding.btnRefer.setNoDoubleClickListener {
-                val pos = adapterPosition
+                val pos = bindingAdapterPosition
                 showReferenceSelectorDialog(
                     false,
                     pos,
@@ -697,10 +697,10 @@ class ArgumentsEditorDialog : BaseDialogFragment<DialogArgumentsEditorBinding>()
                 )
             }
             binding.btnSpecify.setNoDoubleClickListener {
-                showValueInputDialog(false, adapterPosition, option.arguments[adapterPosition])
+                showValueInputDialog(false, bindingAdapterPosition, option.arguments[bindingAdapterPosition])
             }
             binding.etValue.setNoDoubleClickListener {
-                val position = adapterPosition
+                val position = bindingAdapterPosition
                 if (applet.values.containsKey(position)) {
                     binding.btnSpecify.performClick()
                     return@setNoDoubleClickListener

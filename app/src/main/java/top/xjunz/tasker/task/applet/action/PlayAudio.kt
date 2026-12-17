@@ -43,10 +43,10 @@ class PlayAudio : Action() {
             runCatching { getArgument(1, runtime) }.getOrNull() as? String
         )
         previousPlayer?.let { player ->
-            runCatching {
+            try {
                 if (player.isPlaying) player.stop()
-            }
-            runCatching { player.release() }
+            } catch (_: Throwable) {}
+            try { player.release() } catch (_: Throwable) {}
             previousPlayer = null
         }
         val player = MediaPlayer()
@@ -84,21 +84,21 @@ class PlayAudio : Action() {
                         true
                     }
                     continuation.invokeOnCancellation {
-                        runCatching { player.stop() }
+                        try { player.stop() } catch (_: Throwable) {}
                     }
                 }
-                runCatching { player.release() }
+                try { player.release() } catch (_: Throwable) {}
                 AppletResult.EMPTY_SUCCESS
             } else {
                 previousPlayer = player
                 player.setOnCompletionListener {
-                    runCatching { it.release() }
+                    try { it.release() } catch (_: Throwable) {}
                     if (previousPlayer === it) previousPlayer = null
                 }
                 AppletResult.EMPTY_SUCCESS
             }
         } catch (e: Exception) {
-            runCatching { player.release() }
+            try { player.release() } catch (_: Throwable) {}
             AppletResult.failed(e.message ?: e.toString())
         }
     }
