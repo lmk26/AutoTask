@@ -10,6 +10,7 @@ import top.xjunz.tasker.Preferences
 import top.xjunz.tasker.R
 import top.xjunz.tasker.ktx.str
 import top.xjunz.tasker.service.controller.A11yAutomatorServiceController
+import top.xjunz.tasker.service.controller.RootAutomatorServiceController
 import top.xjunz.tasker.service.controller.ServiceController
 import top.xjunz.tasker.service.controller.ShizukuAutomatorServiceController
 
@@ -24,6 +25,8 @@ sealed class OperatingMode(
 
     val name get() = nameRes.str
 
+    val isPrivileged get() = this == Privilege || this == Root
+
     abstract val serviceController: ServiceController<out AutomatorService>
 
     object Privilege : OperatingMode(0, R.string.shizuku, R.string.desc_shizuku_mode) {
@@ -34,6 +37,10 @@ sealed class OperatingMode(
         override val serviceController = A11yAutomatorServiceController
     }
 
+    object Root : OperatingMode(2, R.string.root_mode, R.string.desc_root_mode) {
+        override val serviceController = RootAutomatorServiceController
+    }
+
     companion object {
 
         val CURRENT get() = fromValue(Preferences.operatingMode)
@@ -41,6 +48,7 @@ sealed class OperatingMode(
         private fun fromValue(value: Int): OperatingMode {
             if (value == Privilege.VALUE) return Privilege
             if (value == Accessibility.VALUE) return Accessibility
+            if (value == Root.VALUE) return Root
             runtimeException("Unknown operating mode: $value")
         }
     }

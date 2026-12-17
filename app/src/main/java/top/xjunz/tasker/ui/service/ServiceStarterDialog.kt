@@ -53,13 +53,19 @@ class ServiceStarterDialog : BaseBottomSheetDialog<DialogServiceStarterBinding>(
             serviceController.bindService()
         }
         binding.rgModes.check(
-            if (OperatingMode.CURRENT == OperatingMode.Privilege)
-                R.id.rb_mode_shizuku else R.id.rb_mode_a11y
+            when (OperatingMode.CURRENT) {
+                OperatingMode.Privilege -> R.id.rb_mode_shizuku
+                OperatingMode.Root -> R.id.rb_mode_root
+                OperatingMode.Accessibility -> R.id.rb_mode_a11y
+            }
         )
         binding.rgModes.setOnCheckedChangeListener { _, checkedId ->
             mvm.setCurrentOperatingMode(
-                if (checkedId == R.id.rb_mode_shizuku) OperatingMode.Privilege
-                else OperatingMode.Accessibility
+                when (checkedId) {
+                    R.id.rb_mode_shizuku -> OperatingMode.Privilege
+                    R.id.rb_mode_root -> OperatingMode.Root
+                    else -> OperatingMode.Accessibility
+                }
             )
         }
         binding.btnGrantOverlay.setNoDoubleClickListener {
@@ -72,12 +78,19 @@ class ServiceStarterDialog : BaseBottomSheetDialog<DialogServiceStarterBinding>(
         observe(mvm.operatingMode) {
             binding.root.rootView.beginAutoTransition()
             binding.containerOverlayPermission.isVisible = it == OperatingMode.Accessibility
-            if (it == OperatingMode.Privilege) {
-                binding.tvMode.text = R.string.shizuku.text
-                binding.tvModeIntro.text = R.string.desc_shizuku_mode.text
-            } else {
-                binding.tvMode.text = R.string.a11y_service.text
-                binding.tvModeIntro.text = R.string.desc_a11y_mode.text
+            when (it) {
+                OperatingMode.Privilege -> {
+                    binding.tvMode.text = R.string.shizuku.text
+                    binding.tvModeIntro.text = R.string.desc_shizuku_mode.text
+                }
+                OperatingMode.Root -> {
+                    binding.tvMode.text = R.string.root_mode.text
+                    binding.tvModeIntro.text = R.string.desc_root_mode.text
+                }
+                OperatingMode.Accessibility -> {
+                    binding.tvMode.text = R.string.a11y_service.text
+                    binding.tvModeIntro.text = R.string.desc_a11y_mode.text
+                }
             }
         }
 

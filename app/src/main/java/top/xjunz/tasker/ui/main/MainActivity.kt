@@ -61,6 +61,8 @@ import top.xjunz.tasker.service.ManualTriggerForegroundService
 import top.xjunz.tasker.service.floatingInspector
 import top.xjunz.tasker.service.isAutomationAlreadyRegistered
 import top.xjunz.tasker.service.isPremium
+import top.xjunz.tasker.service.OperatingMode
+import top.xjunz.tasker.service.controller.RootPermissionDeniedException
 import top.xjunz.tasker.service.serviceController
 import top.xjunz.tasker.task.applet.option.AppletOptionFactory
 import top.xjunz.tasker.task.inspector.InspectorMode
@@ -355,13 +357,28 @@ class MainActivity : AppCompatActivity(), DialogStackManager.Callback {
         }
         observeDialog(mainViewModel.serviceBindingError) {
             pendingTaskAssistantLaunch = false
-            if (it is TimeoutException) {
-                makeSimplePromptDialog(msg = R.string.prompt_shizuku_time_out).setTitle(R.string.error_occurred)
-                    .setNegativeButton(R.string.launch_shizuku_manager) { _, _ ->
-                        ShizukuUtil.launchShizukuManager()
-                    }.setPositiveButton(R.string.retry) { _, _ ->
-                        serviceController.bindService()
-                    }.show()
+            if (it is RootPermissionDeniedException) {
+                makeSimplePromptDialog(
+                    title = R.string.tip,
+                    msg = R.string.prompt_root_denied
+                ).setPositiveButton(R.string.retry) { _, _ ->
+                    serviceController.bindService()
+                }.show()
+            } else if (it is TimeoutException) {
+                if (OperatingMode.CURRENT == OperatingMode.Root) {
+                    makeSimplePromptDialog(msg = R.string.prompt_root_time_out)
+                        .setTitle(R.string.error_occurred)
+                        .setPositiveButton(R.string.retry) { _, _ ->
+                            serviceController.bindService()
+                        }.show()
+                } else {
+                    makeSimplePromptDialog(msg = R.string.prompt_shizuku_time_out).setTitle(R.string.error_occurred)
+                        .setNegativeButton(R.string.launch_shizuku_manager) { _, _ ->
+                            ShizukuUtil.launchShizukuManager()
+                        }.setPositiveButton(R.string.retry) { _, _ ->
+                            serviceController.bindService()
+                        }.show()
+                }
             } else {
                 val error = if (it is Throwable) it.stackTraceToString() else it.toString()
                 // Only the real UiAutomation clash deserves the dedicated hint.

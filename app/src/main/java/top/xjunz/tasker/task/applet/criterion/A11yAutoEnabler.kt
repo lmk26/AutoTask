@@ -5,6 +5,7 @@
 package top.xjunz.tasker.task.applet.criterion
 
 import android.os.SystemClock
+import com.topjohnwu.superuser.Shell
 import rikka.shizuku.Shizuku
 import top.xjunz.shared.trace.TraceFileLog
 import top.xjunz.shared.trace.logcat
@@ -99,8 +100,8 @@ object A11yAutoEnabler {
         // it would execute resident tasks in the app process and conflict with
         // the privileged Shizuku service (duplicate + failing runs).
         A11yAutomatorService.FLAG_REQUEST_INSPECTOR_MODE = true
-        if (!isAppProcess || OperatingMode.CURRENT != OperatingMode.Privilege) {
-            TraceFileLog.log("$TAG: not shizuku mode, skip")
+        if (!isAppProcess || !OperatingMode.CURRENT.isPrivileged) {
+            TraceFileLog.log("$TAG: not privileged mode, skip")
             return
         }
         TraceFileLog.log("$TAG: enabling a11y via shizuku")
@@ -142,9 +143,9 @@ object A11yAutoEnabler {
      * * the down window is only [RESTART_DOWN_WINDOW_MS] so few events are lost.
      */
     fun restartViaShizuku() {
-        if (!isAppProcess || OperatingMode.CURRENT != OperatingMode.Privilege) {
-            TraceFileLog.log("$TAG: not shizuku mode, skip restart")
-            logcat("$TAG: restart skipped (not shizuku mode)")
+        if (!isAppProcess || !OperatingMode.CURRENT.isPrivileged) {
+            TraceFileLog.log("$TAG: not privileged mode, skip restart")
+            logcat("$TAG: restart skipped (not privileged mode)")
             return
         }
         // Re-check before touching anything: the caller may have decided to
@@ -204,10 +205,13 @@ object A11yAutoEnabler {
         return isA11yRunning()
     }
 
-    /**
-     * Runs a shell command through Shizuku and returns stdout.
-     */
+    // 通过 Root 或 Shizuku 执行命令并返回标准输出
     private fun exec(command: String): String? {
+        if (OperatingMode.CURRENT == OperatingMode.Root) {
+            return runCatching {
+                Shell.cmd(command).exec().out.joinToString("\n")
+            }.getOrNull()
+        }
         return runCatching {
             val method = Shizuku::class.java.getDeclaredMethod(
                 "newProcess", Array<String>::class.java,

@@ -55,6 +55,7 @@ import top.xjunz.tasker.service.currentService
 import top.xjunz.tasker.service.floatingInspector
 import top.xjunz.tasker.service.isFloatingInspectorShown
 import top.xjunz.tasker.service.isPremium
+import top.xjunz.tasker.service.remoteAutomatorService
 import top.xjunz.tasker.service.serviceController
 import top.xjunz.tasker.task.storage.TaskStorage
 import top.xjunz.tasker.task.storage.TaskStorage.X_TASK_FILE_ARCHIVE_SUFFIX
@@ -310,8 +311,7 @@ class AboutFragment : BaseFragment<FragmentAboutBinding>(), ScrollTarget,
                     // preferences itself. The remote service may be dead at this moment,
                     // so swallow the binder failure instead of crashing the UI.
                     runCatching {
-                        top.xjunz.tasker.service.controller.ShizukuAutomatorServiceController
-                            .remoteService?.setShellCommandTimeoutMillis(millis)
+                        remoteAutomatorService?.setShellCommandTimeoutMillis(millis)
                     }
                     updateOption()
                     toast(R.string.shell_command_timeout_changed.format((millis / 1000).toInt()))
@@ -397,7 +397,7 @@ class AboutFragment : BaseFragment<FragmentAboutBinding>(), ScrollTarget,
                     // service may be dead at this moment, so swallow the binder
                     // failure instead of crashing the UI.
                     runCatching {
-                        top.xjunz.tasker.service.controller.ShizukuAutomatorServiceController.remoteService
+                        remoteAutomatorService
                             ?.setDebugLogEnabled(enabled)
                     }
                     updateOption()

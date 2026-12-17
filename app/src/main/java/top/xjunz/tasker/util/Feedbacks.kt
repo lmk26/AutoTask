@@ -12,6 +12,7 @@ import rikka.shizuku.Shizuku
 import top.xjunz.tasker.BuildConfig
 import top.xjunz.tasker.R
 import top.xjunz.tasker.app
+import top.xjunz.tasker.service.remoteAutomatorService
 import top.xjunz.tasker.ktx.format
 import top.xjunz.tasker.ktx.launchIntentSafely
 import top.xjunz.tasker.ktx.viewUrlSafely
@@ -56,7 +57,7 @@ object Feedbacks {
                 sb.append(mainLog.readText())
             }
             runCatching {
-                top.xjunz.tasker.service.controller.ShizukuAutomatorServiceController.remoteService
+                remoteAutomatorService
                     ?.getPrivilegedTraceLog()?.let {
                         if (it.isNotEmpty()) {
                             sb.appendLine("===== Privileged priv_trace.log =====")

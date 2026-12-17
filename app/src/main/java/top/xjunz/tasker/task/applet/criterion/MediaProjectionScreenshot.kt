@@ -10,9 +10,11 @@ import android.content.Intent
 import android.media.projection.MediaProjectionManager
 import android.os.Build
 import androidx.annotation.RequiresApi
+import com.topjohnwu.superuser.Shell
 import rikka.shizuku.Shizuku
 import top.xjunz.shared.trace.TraceFileLog
 import top.xjunz.tasker.app
+import top.xjunz.tasker.service.OperatingMode
 import top.xjunz.tasker.service.ProjectionCaptureService
 import java.lang.reflect.Method
 
@@ -37,6 +39,12 @@ object MediaProjectionScreenshot {
         return try {
             val packageName = app.packageName
             val command = "appops set $packageName PROJECT_MEDIA allow"
+            if (OperatingMode.CURRENT == OperatingMode.Root) {
+                TraceFileLog.log("$TAG: grant via root -> $command")
+                val res = Shell.cmd(command).exec()
+                TraceFileLog.log("$TAG: root appops code=${res.code} out=${res.out}")
+                return res.isSuccess
+            }
             TraceFileLog.log("$TAG: grant via shizuku -> $command")
             val process = createShizukuProcess(arrayOf("sh", "-c", command))
                 ?: return false

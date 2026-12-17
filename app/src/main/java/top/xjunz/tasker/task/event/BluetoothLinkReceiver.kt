@@ -10,6 +10,7 @@ import android.content.Context
 import android.content.Intent
 import android.os.Build
 import top.xjunz.shared.trace.logcat
+import top.xjunz.tasker.service.remoteAutomatorService
 
 /**
  * Listens for the Bluetooth ACL-connected broadcast in the regular app
@@ -33,7 +34,7 @@ class BluetoothLinkReceiver : BroadcastReceiver() {
         val address = device?.address ?: return
         val name = runCatching { device.name }.getOrNull() ?: ""
         logcat("BluetoothLinkReceiver: ${if (disconnected) "unlinked" else "linked"} $name ($address)")
-        val remote = top.xjunz.tasker.service.controller.ShizukuAutomatorServiceController.remoteService
+        val remote = remoteAutomatorService
         if (remote != null) {
             runCatching {
                 if (disconnected) {

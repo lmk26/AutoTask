@@ -15,6 +15,7 @@ import top.xjunz.tasker.BuildConfig
 import top.xjunz.tasker.R
 import top.xjunz.tasker.app
 import top.xjunz.tasker.ktx.toast
+import top.xjunz.tasker.service.OperatingMode
 import top.xjunz.tasker.service.isPremium
 import top.xjunz.tasker.util.ShizukuUtil
 
@@ -48,15 +49,15 @@ object AutoStartUtil {
     val isAutoStartEnabled
         get() = isPremium && isComponentEnabled(
             myAutoStartComponentName, false
-        ) && (!ShizukuUtil.isShizukuInstalled || isShizukuAutoStartEnabled)
+        ) && (OperatingMode.CURRENT == OperatingMode.Root
+                || !ShizukuUtil.isShizukuInstalled
+                || isShizukuAutoStartEnabled)
 
     fun toggleAutoStart(enabled: Boolean) {
         if (isAutoStartEnabled == enabled) return
-        // Shizuku manager's own boot receiver only matters when the manager
-        // app is actually installed (Shizuku app mode). In Sui mode the
-        // manager app is absent and Shizuku is provided by Sui at boot, so
-        // we only need to enable our own AutoStarter here.
-        if (enabled && ShizukuUtil.isShizukuInstalled &&
+        // 仅 Shizuku 独立 App 模式需要检查 Shizuku 开机自启；Sui 与 Root 模式只需启用本应用自启广播
+        if (enabled && OperatingMode.CURRENT == OperatingMode.Privilege
+            && ShizukuUtil.isShizukuInstalled &&
             !isShizukuAutoStartEnabled &&
             (!ShizukuUtil.isShizukuAvailable || !enableShizukuAutoStart())
         ) {

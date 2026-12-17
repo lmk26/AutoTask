@@ -77,7 +77,7 @@ abstract class ShizukuServiceController<S : Any> : ServiceController<S>() {
 
     fun bindServiceOnBoot() {
         PremiumMixin.loadPremiumFromFileSafely()
-        if (isPremium) {
+        if (PremiumMixin.isPremiumActive) {
             bindService()
         }
     }

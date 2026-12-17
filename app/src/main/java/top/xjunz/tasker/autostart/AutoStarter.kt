@@ -8,6 +8,8 @@ import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import rikka.shizuku.Shizuku
+import top.xjunz.tasker.service.OperatingMode
+import top.xjunz.tasker.service.controller.RootAutomatorServiceController
 import top.xjunz.tasker.service.controller.ShizukuAutomatorServiceController
 import top.xjunz.tasker.util.ShizukuUtil
 
@@ -30,7 +32,19 @@ class AutoStarter : BroadcastReceiver() {
         if (intent.action == Intent.ACTION_BOOT_COMPLETED
             || intent.action == Intent.ACTION_LOCKED_BOOT_COMPLETED
         ) {
-            Shizuku.addBinderReceivedListenerSticky(oneShotBinderReceivedListener)
+            when (OperatingMode.CURRENT) {
+                OperatingMode.Root -> {
+                    // 使用 goAsync 保活广播进程，直到 Root 守护进程绑定完成或超时
+                    val pendingResult = goAsync()
+                    RootAutomatorServiceController.bindServiceOnBoot {
+                        runCatching { pendingResult.finish() }
+                    }
+                }
+                OperatingMode.Privilege -> Shizuku.addBinderReceivedListenerSticky(
+                    oneShotBinderReceivedListener
+                )
+                OperatingMode.Accessibility -> Unit
+            }
         }
     }
 }

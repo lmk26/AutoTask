@@ -117,7 +117,7 @@ class AppletSelectorDialog : BaseDialogFragment<DialogAppletSelectorBinding>() {
             binding.tvBadge.text = null
             if (option.isShizukuOnly) {
                 binding.tvBadge.isVisible = true
-                binding.tvBadge.text = R.string.shizuku.text
+                binding.tvBadge.text = R.string.privileged_badge.text
             }
             if (option.minApiLevel != -1 && Build.VERSION.SDK_INT < option.minApiLevel) {
                 binding.tvBadge.isVisible = true

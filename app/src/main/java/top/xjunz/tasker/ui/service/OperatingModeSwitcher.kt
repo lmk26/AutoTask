@@ -20,7 +20,7 @@ import top.xjunz.tasker.ui.main.MainViewModel
  * @author xjunz 2022/07/23
  */
 fun showOperatingModeSwitcher(context: Context, viewModel: MainViewModel) {
-    val modes = arrayOf(OperatingMode.Privilege, OperatingMode.Accessibility)
+    val modes = arrayOf(OperatingMode.Privilege, OperatingMode.Root, OperatingMode.Accessibility)
     AlertDialog.Builder(context)
         .setTitle(R.string.operating_mode)
         .setSingleChoiceItems(

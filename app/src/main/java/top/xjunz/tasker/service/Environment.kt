@@ -9,12 +9,21 @@ import top.xjunz.tasker.annotation.Local
 import top.xjunz.tasker.isAppProcess
 import top.xjunz.tasker.ktx.isTrue
 import top.xjunz.tasker.premium.PremiumMixin
+import top.xjunz.tasker.service.controller.RootAutomatorServiceController
+import top.xjunz.tasker.service.controller.ShizukuAutomatorServiceController
 import top.xjunz.tasker.uiautomator.CoroutineUiDevice
 
 /**
  * @author xjunz 2022/10/10
  */
 inline val serviceController get() = OperatingMode.CURRENT.serviceController
+
+val remoteAutomatorService: IRemoteAutomatorService?
+    get() = when (OperatingMode.CURRENT) {
+        OperatingMode.Privilege -> ShizukuAutomatorServiceController.remoteService
+        OperatingMode.Root -> RootAutomatorServiceController.remoteService
+        OperatingMode.Accessibility -> null
+    }
 
 /**
  * Service in each process, may be a remote delegate if in the app process.

@@ -14,7 +14,7 @@ import top.xjunz.shared.trace.TraceFileLog.logTrace
 import top.xjunz.shared.trace.logcat
 import top.xjunz.tasker.isAppProcess
 import top.xjunz.tasker.service.ProjectionCaptureService
-import top.xjunz.tasker.service.controller.ShizukuAutomatorServiceController
+import top.xjunz.tasker.service.remoteAutomatorService
 import top.xjunz.tasker.service.uiAutomation
 
 /**
@@ -128,10 +128,10 @@ object ScreenCaptureUtil {
             return CaptureResult(null, "截图失败：远程截图需要 API 30+")
         }
         return runCatching {
-            val remote = ShizukuAutomatorServiceController.remoteService
+            val remote = remoteAutomatorService
             if (remote == null) {
                 TraceFileLog.log("ScreenCapture: remoteService is null")
-                return CaptureResult(null, "Shizuku 服务未连接")
+                return CaptureResult(null, "特权服务未连接")
             }
             TraceFileLog.log("ScreenCapture: remote binder=${remote.asBinder()}")
             val bytes = remote.takeScreenshot()

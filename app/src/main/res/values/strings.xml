@@ -55,11 +55,16 @@
     <string name="operating_mode">工作模式</string>
     <string name="accessibility_service_summary">允许应用获取屏幕信息以及执行自定义任务,\n该功能用于且仅用于使应用正常工作。</string>
     <string name="shizuku"><b>Shizuku</b></string>
+    <string name="root_mode"><b>Root</b></string>
+    <string name="privileged_badge"><b>Shizuku/Root</b></string>
     <string name="a11y_service">辅助功能</string>
     <string name="desc_shizuku_mode">Shizuku模式下，可使用全部功能，推荐使用该模式</string>
+    <string name="desc_root_mode">Root模式下，无需Shizuku即可使用全部功能，需要设备已获取Root权限</string>
     <string name="desc_a11y_mode">辅助功能模式下，部分功能将受限</string>
     <string name="tip">提示</string>
     <string name="prompt_shizuku_time_out">启动超时，请尝试重试。若重试后仍然超时，可尝试重新授权Shizuku权限。</string>
+    <string name="prompt_root_time_out">Root服务启动超时，请尝试重试或检查Root权限授权。</string>
+    <string name="prompt_root_denied">未获取到Root权限，请在Root管理器中授予本应用权限后重试。</string>
     <string name="pls_start_a11y_service_manually">请在设置中手动启用【自动任务】的辅助功能服务</string>
     <string name="prompt_stop_service">你确定要停止服务吗？</string>
     <string name="preload">预置</string>
@@ -601,7 +606,7 @@
     <string name="execute_shell_cmd">执行Shell指令</string>
     <string name="file_path">文件路径</string>
     <string name="shell_cmd">Shell指令</string>
-    <string name="desc_auto_start">只支持以Shizuku模式启动</string>
+    <string name="desc_auto_start">支持以Shizuku或Root模式启动</string>
     <string name="tip_auto_start_need_premium">很抱歉，开机自启功能仅限专业版可用</string>
     <string name="pause_until_tomorrow">今天不再执行此任务</string>
     <string name="pause_for">暂停执行此任务</string>
@@ -983,9 +988,9 @@
     <!-- ===== 多指手势（阶段 3）===== -->
     <!-- 降级提示：手势里有「手指先后抬起」，无障碍模式只能按最长的那根手指补齐。
          只在 A11y 路径的 DegradedExtendedTails 情况下弹一次，Shizuku 路径不会用到。 -->
-    <string name="gesture_multi_replay_degraded">此手势包含「手指先后抬起」，无障碍模式下已按最长的那根手指补齐，回放效果可能与录制略有差异。切换到 Shizuku 模式可完全还原。</string>
+    <string name="gesture_multi_replay_degraded">此手势包含「手指先后抬起」，无障碍模式下已按最长的那根手指补齐，回放效果可能与录制略有差异。切换到 Shizuku 或 Root 模式可完全还原。</string>
     <!-- 不支持提示：需要逐帧注入才能如实回放（API 24/25 上的降级情形）。 -->
-    <string name="gesture_multi_replay_unsupported">此手势需要逐帧注入才能如实回放，当前无障碍模式不支持。请切换到 Shizuku 模式。</string>
+    <string name="gesture_multi_replay_unsupported">此手势需要逐帧注入才能如实回放，当前无障碍模式不支持。请切换到 Shizuku 或 Root 模式。</string>
     <!-- 多指手势在列表里的描述，%1$d = 手指数量。注意要保留 %1$d 这个格式化占位符。 -->
     <string name="gesture_multi_recorded_desc">多指手势（%1$d 指）</string>
 

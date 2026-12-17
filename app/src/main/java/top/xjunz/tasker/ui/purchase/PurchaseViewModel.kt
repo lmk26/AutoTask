@@ -18,7 +18,7 @@ import top.xjunz.tasker.R
 import top.xjunz.tasker.api.*
 import top.xjunz.tasker.ktx.*
 import top.xjunz.tasker.premium.PremiumMixin
-import top.xjunz.tasker.service.controller.ShizukuAutomatorServiceController
+import top.xjunz.tasker.service.remoteAutomatorService
 import top.xjunz.tasker.service.isPremium
 import top.xjunz.tasker.service.premiumContext
 import kotlin.system.exitProcess
@@ -257,7 +257,7 @@ class PurchaseViewModel : ViewModel() {
             base64 = requireNotNull(raw.decryptToDTO<CodeBodyReply>().body) { "EmptyBody" }
             PremiumMixin.deserializeFromString(base64)
             // Load premium context in remote service if possible
-            ShizukuAutomatorServiceController.remoteService?.whenAlive { it.loadPremiumContext() }
+            remoteAutomatorService?.whenAlive { it.loadPremiumContext() }
         }.onSuccess {
             shouldConfetti.value = true
             handler.removeCallbacksAndMessages(null)

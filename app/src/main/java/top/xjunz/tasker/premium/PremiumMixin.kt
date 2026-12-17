@@ -32,6 +32,8 @@ object PremiumMixin {
 
     const val PREMIUM_CONTEXT_FILE_NAME = ".lock"
 
+    val isPremiumActive: Boolean get() = PREMIUM_CONTEXT != null
+
     val premiumStatusLiveData: LiveData<Boolean> get() = _premiumStatusLiveData
 
     private val _premiumStatusLiveData = MutableLiveData<Boolean>()
